@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://graven1101.github.io/n/sitemap.xml

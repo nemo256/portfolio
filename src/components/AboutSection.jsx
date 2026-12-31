@@ -1,6 +1,6 @@
 /* AboutSection.jsx — Resume-aligned bio, 3D tilt profile card, and truthful stats */
 import { useRef, useEffect, useState } from 'react';
-import { motion, useInView, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { motion, useInView, useMotionValue, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { MapPin, GraduationCap, ShieldCheck, Code2, Github } from 'lucide-react';
 import './AboutSection.css';
 
@@ -11,16 +11,21 @@ const STATS = [
 ];
 
 const PROFILE_ROWS = [
-  { icon: MapPin,        label: 'LOCATION',   value: 'Novaliches, Quezon City' },
+  { icon: MapPin,        label: 'LOCATION',   value: 'Quezon City, Philippines' },
   { icon: GraduationCap, label: 'EDUCATION',  value: 'Bestlink College (2023–Present)' },
   { icon: ShieldCheck,   label: 'CREDENTIAL', value: 'TESDA NC II · CSS' },
   { icon: Code2,         label: 'CORE STACK', value: 'Python · React Native · JS · PostgreSQL' },
   { icon: Github,        label: 'GITHUB',     value: '@graven1101', href: 'https://github.com/graven1101' },
 ];
 
-function CountUp({ target, suffix, active }) {
-  const [count, setCount] = useState(0);
+function CountUp({ target, suffix, active, reducedMotion }) {
+  const [count, setCount] = useState(reducedMotion ? target : 0);
+
   useEffect(() => {
+    if (reducedMotion) {
+      setCount(target);
+      return;
+    }
     if (!active) return;
     let start = 0;
     const stepTime = 24;
@@ -36,7 +41,7 @@ function CountUp({ target, suffix, active }) {
       }
     }, stepTime);
     return () => clearInterval(timer);
-  }, [active, target]);
+  }, [active, target, reducedMotion]);
 
   return (
     <span className="astat__number">
@@ -55,7 +60,7 @@ const fadeUpScale = {
 };
 
 /* 3D mouse-parallax profile card styled in Midnight Slate + Electric Lime */
-function ProfileCard() {
+function ProfileCard({ reducedMotion }) {
   const cardRef = useRef(null);
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -65,8 +70,14 @@ function ProfileCard() {
   const rotateY   = useSpring(useTransform(rawX, [-0.5, 0.5], [-10, 10]), springCfg);
   const glareX    = useTransform(rawX, [-0.5, 0.5], ['0%', '100%']);
   const glareY    = useTransform(rawY, [-0.5, 0.5], ['0%', '100%']);
+  const glareBg   = useTransform(
+    [glareX, glareY],
+    ([gx, gy]) =>
+      `radial-gradient(circle at ${gx} ${gy}, rgba(var(--accent-rgb), 0.14) 0%, transparent 60%)`
+  );
 
   function onMouseMove(e) {
+    if (reducedMotion || !cardRef.current) return;
     const r = cardRef.current.getBoundingClientRect();
     rawX.set((e.clientX - r.left) / r.width - 0.5);
     rawY.set((e.clientY - r.top) / r.height - 0.5);
@@ -78,18 +89,18 @@ function ProfileCard() {
 
   return (
     <div className="about__card-stack">
-      <div className="about__card-back about__card-back--2" />
-      <div className="about__card-back about__card-back--1" />
+      <div className="about__card-back about__card-back--2" aria-hidden="true" />
+      <div className="about__card-back about__card-back--1" aria-hidden="true" />
 
       <motion.div
         ref={cardRef}
         className="about__tilt-card"
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        initial={{ opacity: 0, y: 30, scale: 0.94 }}
+        style={reducedMotion ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        initial={reducedMotion ? false : { opacity: 0, y: 30, scale: 0.94 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: false, margin: '-80px' }}
+        viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="about__pcard-status">
@@ -101,7 +112,7 @@ function ProfileCard() {
         </div>
 
         <div className="about__pcard-hero">
-          <div className="about__pcard-monogram">
+          <div className="about__pcard-monogram" aria-hidden="true">
             <span>R</span>
             <span className="about__pcard-monogram-accent">G</span>
           </div>
@@ -119,7 +130,12 @@ function ProfileCard() {
                 {label}
               </span>
               {href ? (
-                <a href={href} target="_blank" rel="noreferrer" className="about__pcard-value about__pcard-link">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="about__pcard-value about__pcard-link"
+                >
                   {value}
                 </a>
               ) : (
@@ -129,32 +145,30 @@ function ProfileCard() {
           ))}
         </div>
 
-        <motion.div
-          className="about__tilt-glare"
-          style={{
-            background: useTransform(
-              [glareX, glareY],
-              ([gx, gy]) =>
-                `radial-gradient(circle at ${gx} ${gy}, rgba(var(--accent-rgb), 0.14) 0%, transparent 60%)`
-            ),
-          }}
-        />
+        {!reducedMotion && (
+          <motion.div
+            className="about__tilt-glare"
+            style={{ background: glareBg }}
+            aria-hidden="true"
+          />
+        )}
       </motion.div>
     </div>
   );
 }
 
 export default function AboutSection() {
-  const ref    = useRef(null);
-  const inView = useInView(ref, { once: false, margin: '-80px' });
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const reducedMotion = useReducedMotion();
 
   return (
     <div className="about">
       <motion.div
         ref={ref}
         className="about__inner"
-        initial="hidden"
-        animate={inView ? 'show' : 'hidden'}
+        initial={reducedMotion ? 'show' : 'hidden'}
+        animate={inView || reducedMotion ? 'show' : 'hidden'}
         variants={{ show: { transition: { staggerChildren: 0.1 } } }}
       >
         <div className="about__top-row">
@@ -162,7 +176,7 @@ export default function AboutSection() {
             <motion.span className="about__eyebrow" variants={fadeUp}>
               ABOUT ME · QUEZON CITY, PH
             </motion.span>
-            <motion.h2 className="about__heading" variants={fadeUpScale}>
+            <motion.h2 id="about-heading" className="about__heading" variants={fadeUpScale}>
               SYSTEMS &amp;<br />
               <span className="about__heading-accent">
                 SOFTWARE<span className="about__dot">.</span>
@@ -181,13 +195,13 @@ export default function AboutSection() {
             </motion.p>
           </div>
 
-          <ProfileCard />
+          <ProfileCard reducedMotion={reducedMotion} />
         </div>
 
         <motion.div className="about__stats" variants={fadeUp}>
           {STATS.map(({ target, suffix, label }) => (
             <div key={label} className="astat">
-              <CountUp target={target} suffix={suffix} active={inView} />
+              <CountUp target={target} suffix={suffix} active={inView} reducedMotion={reducedMotion} />
               <span className="astat__label">{label}</span>
             </div>
           ))}

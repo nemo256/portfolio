@@ -50,7 +50,7 @@
     <circle cx="24" cy="22" r="5" fill="#a8ff5a" />
     <text x="40" y="27" font-family="'DM Mono', ui-monospace, monospace" font-size="13" fill="#e6edf3">hotlines.jsx · tel:</text>
   </g>
-  <text x="86" y="818" font-family="'DM Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.6" fill="#596776">GITHUB / GRAVEN1101-SHIP-IT / SOSEMERHE</text>
+  <text x="86" y="818" font-family="'DM Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.6" fill="#596776">GITHUB / GRAVEN1101 / SOSEMERHE</text>
 
   <!-- Phone 1: SOS Countdown -->
   <g transform="translate(602, 76)" filter="url(#sosSh)">

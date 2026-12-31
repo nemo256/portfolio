@@ -6,16 +6,17 @@ Personal portfolio of **Raven Vincent M. Gutierrez** — BS Information Technolo
 
 ## Features & Sections
 
-- **Interactive UI:** Animated loading screen, particle background, custom cursor effect, smooth scroll bar, and light/dark theme toggle.
-- **Resume Download:** Direct link to downloadable CV (`public/cv.pdf`) from the top navigation bar.
+- **Performance & Accessibility:** Instant first-paint hero (no blocking splash screen), WebP-optimized certificate previews, WCAG 2.2 AA light/dark themes with pre-paint theme initialization, full `prefers-reduced-motion` support, semantic HTML5 landmarks, keyboard-trapped modals, and print-ready styles.
+- **SEO & Social Sharing:** Open Graph and Twitter/X Card preview metadata, `ProfilePage` / `Person` JSON-LD structured data, canonical URL, `robots.txt`, `sitemap.xml`, web app manifest, and `<noscript>` fallback.
+- **Interactive UI:** Responsive canvas particle background (pauses when hidden/reduced-motion), smooth scroll progress bar, accessible light/dark theme toggle, and direct Resume PDF link (`public/cv.pdf`).
 - **Portfolio Sections:**
-  - **Home:** Hero introduction, avatar, and quick navigation.
-  - **About:** Background and developer profile.
-  - **Certificates:** Credential showcase with an interactive modal viewer.
-  - **Projects:** Selected mobile, web, and database projects with image carousels and repository links.
+  - **Home:** Hero introduction, RG monogram emblem, and primary CTAs.
+  - **About:** Background, developer profile card, and stats.
+  - **Certificates:** Credential showcase with an accessible modal viewer.
+  - **Projects:** Selected mobile, web, and database projects with interactive preview galleries and repository links.
   - **Experience:** Academic and development experience timeline.
   - **Skills:** Technical, database/systems, tools, and soft skills overview.
-  - **Contact:** Direct links for email, phone, and GitHub.
+  - **Contact:** Direct `mailto:` email, one-click copy-email button, Resume PDF, and GitHub links.
 
 ## Featured Projects
 
@@ -38,27 +39,28 @@ Personal portfolio of **Raven Vincent M. Gutierrez** — BS Information Technolo
 
 - **Frontend:** React 18, Vite 5
 - **Animation & Icons:** Framer Motion, Lucide React
-- **Deployment:** GitHub Actions + GitHub Pages
+- **Linting & CI/CD:** ESLint 9 + GitHub Actions + GitHub Pages
 
 ## Local Development
 
 ```bash
 git clone https://github.com/graven1101/n.git
 cd n
-npm install
+npm ci
 npm run dev
 ```
 
-Build and preview production output locally:
+Lint, build, and preview production output locally:
 
 ```bash
+npm run lint
 npm run build
 npm run preview
 ```
 
 ## Deployment
 
-Pushes to `main` or `master` automatically build the site (`dist/`) and deploy it to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). You can also trigger a deployment manually using `workflow_dispatch`.
+Pushes to `main` or `master` automatically lint, build (`dist/`), and deploy the site to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). You can also trigger a deployment manually using `workflow_dispatch`.
 
 ## Contact
 

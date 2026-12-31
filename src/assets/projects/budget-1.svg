@@ -64,7 +64,7 @@
   </g>
 
   <!-- Subtle bottom caption -->
-  <text x="86" y="818" font-family="'DM Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.6" fill="#596776">GITHUB / GRAVEN1101-SHIP-IT / MOBILEAPPFINAALICE</text>
+  <text x="86" y="818" font-family="'DM Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.6" fill="#596776">GITHUB / GRAVEN1101 / MOBILEAPPFINAALICE</text>
 
   <!-- Phone 1: Home Dashboard -->
   <g transform="translate(600, 74)" filter="url(#shadow)">

@@ -66,7 +66,7 @@
       <rect x="0" y="468" width="490" height="58" rx="16" fill="#a8ff5a" />
       <text x="245" y="503" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="1.6" fill="#0b1017">TEST CONNECTION</text>
 
-      <text x="0" y="566" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#596776">GITHUB / GRAVEN1101-SHIP-IT / TESTCON</text>
+      <text x="0" y="566" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#596776">GITHUB / GRAVEN1101 / TESTCON</text>
     </g>
 
     <!-- Right Column: JSON Output Inspector -->

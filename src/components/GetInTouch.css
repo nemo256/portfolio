@@ -62,10 +62,11 @@
 }
 
 .git-section__buttons {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
+  width: 100%;
+  max-width: 720px;
   margin-top: 6px;
 }
 
@@ -74,7 +75,8 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 15px 24px;
+  width: 100%;
+  padding: 15px 20px;
   background: var(--bg);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
@@ -91,6 +93,11 @@
   color: var(--accent);
   border-color: rgba(var(--accent-rgb), 0.5);
   box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.14);
+}
+.git-btn--copied {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .git-btn--primary {
@@ -134,11 +141,21 @@
 }
 .git-section__meta svg { color: var(--accent); flex-shrink: 0; }
 
+@media (max-width: 760px) {
+  .git-section__buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .git-btn--primary {
+    order: -1;
+  }
+}
+
 @media (max-width: 640px) {
   .git-section { padding: 64px 20px; }
   .git-section__panel { padding: 38px 20px; border-radius: 20px; gap: 20px; }
   .git-section__heading { letter-spacing: -1.8px; }
-  .git-section__buttons { width: 100%; flex-direction: column; }
+  .git-section__buttons { grid-template-columns: 1fr; }
+  .git-btn--primary { order: -1; }
   .git-btn { width: 100%; padding: 14px 20px; }
   .git-section__meta { flex-direction: column; gap: 8px; font-size: 10.5px; }
 }

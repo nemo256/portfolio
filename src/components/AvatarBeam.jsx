@@ -1,73 +1,92 @@
-/* AvatarBeam.jsx — always matches ring size at any breakpoint via ResizeObserver */
+/* AvatarBeam.jsx — matches ring size at any breakpoint via ResizeObserver.
+   Pauses when off-screen, tab-hidden, or prefers-reduced-motion is enabled.
+*/
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 export default function AvatarBeam({ active, dark, ringRef }) {
   const canvasRef = useRef(null);
-  const stateRef  = useRef({ angle: 0, active, dark, ringSize: 220 });
+  const stateRef = useRef({
+    angle: 0,
+    active,
+    dark,
+    ringSize: 210,
+    visible: true,
+  });
 
   useEffect(() => { stateRef.current.active = active; }, [active]);
-  useEffect(() => { stateRef.current.dark   = dark;   }, [dark]);
+  useEffect(() => { stateRef.current.dark = dark; }, [dark]);
 
-  // Watch the actual ring element size and keep canvas in sync
   useEffect(() => {
     const ring = ringRef?.current;
-    if (!ring) return;
-    const sync = () => {
-      const size = ring.getBoundingClientRect().width;
+    const canvas = canvasRef.current;
+    if (!ring || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const motionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionMql.matches;
+    let raf = null;
+
+    const syncSize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = ring.getBoundingClientRect().width || 210;
       stateRef.current.ringSize = size;
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const cs = Math.round(size + 40); // 20px padding each side for glow
-      if (canvas.width !== cs) {
-        canvas.width  = cs;
-        canvas.height = cs;
+      const cssSize = Math.round(size + 40);
+      canvas.style.width = `${cssSize}px`;
+      canvas.style.height = `${cssSize}px`;
+      canvas.width = Math.round(cssSize * dpr);
+      canvas.height = Math.round(cssSize * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reducedMotion) ctx.clearRect(0, 0, cssSize, cssSize);
+    };
+
+    const stop = () => {
+      if (raf !== null) {
+        cancelAnimationFrame(raf);
+        raf = null;
       }
     };
-    sync();
-    const ro = new ResizeObserver(sync);
-    ro.observe(ring);
-    return () => ro.disconnect();
-  }, [ringRef]);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    let raf;
     const draw = () => {
-      const { active, dark, ringSize } = stateRef.current;
-      stateRef.current.angle += active ? 0.065 : 0.018;
+      if (reducedMotion || document.hidden || !stateRef.current.visible) {
+        raf = null;
+        return;
+      }
 
-      const s   = canvas.width;
-      const cx  = s / 2;
-      const cy  = s / 2;
-      const r   = ringSize / 2;          // exact ring radius from live measurement
-      const bw  = active ? 6.5 : 3.5;
-      const col = dark ? '168,255,90' : '61,153,24';
-      const ctx = canvas.getContext('2d');
+      const { active: isActive, dark: isDark, ringSize } = stateRef.current;
+      stateRef.current.angle += isActive ? 0.065 : 0.018;
+
+      const s = Math.round(ringSize + 40);
+      const cx = s / 2;
+      const cy = s / 2;
+      const r = ringSize / 2;
+      const bw = isActive ? 6.5 : 3.5;
+      const col = isDark ? '168,255,90' : '40,110,13';
       ctx.clearRect(0, 0, s, s);
 
-      const a    = stateRef.current.angle;
+      const a = stateRef.current.angle;
       const tail = (160 * Math.PI) / 180;
       const segs = 60;
       for (let i = 0; i < segs; i++) {
-        const t0    = a - tail + (tail / segs) * i;
-        const t1    = a - tail + (tail / segs) * (i + 1);
+        const t0 = a - tail + (tail / segs) * i;
+        const t1 = a - tail + (tail / segs) * (i + 1);
         const alpha = i / segs;
         ctx.beginPath();
         ctx.arc(cx, cy, r, t0, t1);
         ctx.strokeStyle = `rgba(${col},${(alpha * alpha * 0.95).toFixed(3)})`;
-        ctx.lineWidth   = bw * (0.25 + alpha * 0.75);
-        ctx.lineCap     = 'round';
+        ctx.lineWidth = bw * (0.25 + alpha * 0.75);
+        ctx.lineCap = 'round';
         ctx.stroke();
       }
 
-      const hx   = cx + Math.cos(a) * r;
-      const hy   = cy + Math.sin(a) * r;
+      const hx = cx + Math.cos(a) * r;
+      const hy = cy + Math.sin(a) * r;
       const grad = ctx.createRadialGradient(hx, hy, 0, hx, hy, bw * 3.5);
-      grad.addColorStop(0,   `rgba(${col},0.98)`);
+      grad.addColorStop(0, `rgba(${col},0.98)`);
       grad.addColorStop(0.4, `rgba(${col},0.5)`);
-      grad.addColorStop(1,   `rgba(${col},0)`);
+      grad.addColorStop(1, `rgba(${col},0)`);
       ctx.beginPath();
       ctx.arc(hx, hy, bw * 3.5, 0, Math.PI * 2);
       ctx.fillStyle = grad;
@@ -75,9 +94,54 @@ export default function AvatarBeam({ active, dark, ringRef }) {
 
       raf = requestAnimationFrame(draw);
     };
-    draw();
-    return () => cancelAnimationFrame(raf);
-  }, []);
+
+    const resumeIfNeeded = () => {
+      if (reducedMotion) {
+        stop();
+        const s = Math.round(stateRef.current.ringSize + 40);
+        ctx.clearRect(0, 0, s, s);
+        return;
+      }
+      if (!document.hidden && stateRef.current.visible && raf === null) {
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
+    syncSize();
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(ring);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        stateRef.current.visible = entry.isIntersecting;
+        if (entry.isIntersecting) resumeIfNeeded();
+        else stop();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(ring);
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else resumeIfNeeded();
+    };
+    const onMotionChange = (e) => {
+      reducedMotion = e.matches;
+      resumeIfNeeded();
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    motionMql.addEventListener('change', onMotionChange);
+    resumeIfNeeded();
+
+    return () => {
+      stop();
+      ro.disconnect();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      motionMql.removeEventListener('change', onMotionChange);
+    };
+  }, [ringRef]);
 
   return (
     <motion.div
@@ -92,8 +156,9 @@ export default function AvatarBeam({ active, dark, ringRef }) {
         pointerEvents: 'none',
         zIndex: 10,
       }}
+      aria-hidden="true"
     >
-      <canvas ref={canvasRef} width={260} height={260} style={{ display: 'block' }} />
+      <canvas ref={canvasRef} width={250} height={250} style={{ display: 'block' }} aria-hidden="true" />
     </motion.div>
   );
 }

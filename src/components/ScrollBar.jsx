@@ -32,7 +32,7 @@ export default function ScrollBar() {
   }, []);
 
   return (
-    <div className="scrollbar-track">
+    <div className="scrollbar-track" aria-hidden="true">
       <div className="scrollbar-fill" ref={fillRef} />
     </div>
   );

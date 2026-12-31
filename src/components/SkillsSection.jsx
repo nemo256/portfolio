@@ -6,23 +6,23 @@ import './SkillsSection.css';
 const CATEGORIES = [
   {
     index: '01',
-    label: 'LANGUAGES & FRAMEWORKS',
-    items: ['PYTHON', 'JAVASCRIPT', 'REACT NATIVE', 'TYPESCRIPT', 'REACT', 'EXPO'],
+    label: 'LANGUAGES & FRONTEND',
+    items: ['JAVASCRIPT (ES6+)', 'TYPESCRIPT', 'PYTHON', 'SQL', 'HTML5 & CSS3', 'REACT', 'REACT NATIVE', 'EXPO ROUTER', 'TAILWIND CSS'],
   },
   {
     index: '02',
-    label: 'DATABASE & SYSTEMS',
-    items: ['POSTGRESQL', 'COMPUTER SYSTEMS SERVICING', 'AZURE AI FUNDAMENTALS', 'CYBERSECURITY BASICS'],
+    label: 'BACKEND & DATABASES',
+    items: ['NODE.JS', 'EXPRESS', 'REST APIS', 'POSTGRESQL', 'NEON DB', 'RELATIONAL SCHEMA DESIGN'],
   },
   {
     index: '03',
-    label: 'TOOLS & WORKFLOW',
-    items: ['GIT', 'GITHUB', 'VS CODE', 'VITE', 'TAILWIND CSS'],
+    label: 'IT SYSTEMS & TOOLS',
+    items: ['COMPUTER SYSTEMS SERVICING (NC II)', 'AZURE AI FUNDAMENTALS', 'CYBERSECURITY BASICS', 'GIT & GITHUB', 'GITHUB ACTIONS', 'VITE & ESLINT', 'VS CODE'],
   },
   {
     index: '04',
-    label: 'SOFT SKILLS',
-    items: ['CRITICAL THINKING', 'GENERAL MANAGING', 'TEAM COLLABORATION', 'FAST LEARNER', 'TEAM LEADERSHIP'],
+    label: 'CORE STRENGTHS',
+    items: ['TEAM LEADERSHIP', 'SYSTEM DIAGNOSTICS', 'CRITICAL THINKING', 'TEAM COLLABORATION', 'WCAG 2.2 ACCESSIBILITY'],
   },
 ];
 
@@ -77,7 +77,7 @@ export default function SkillsSection() {
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <span className="skills__eyebrow">CAPABILITIES</span>
-        <h2 className="skills__heading">
+        <h2 id="skills-heading" className="skills__heading">
           SKILLS &amp;{' '}
           <span className="skills__heading-accent">
             STACK<span className="skills__dot">.</span>

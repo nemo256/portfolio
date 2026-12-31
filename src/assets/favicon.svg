@@ -11,7 +11,7 @@
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#a8ff5a" stroke-opacity="0.55" stroke-width="2" />
   <circle cx="50" cy="14" r="3" fill="#a8ff5a" />
-  <text x="32" y="41" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="27" font-weight="800" letter-spacing="-1.5">
+  <text x="32" y="42" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="-1.5">
     <tspan fill="#f5f8fb">R</tspan><tspan fill="#a8ff5a">G</tspan>
   </text>
 </svg>

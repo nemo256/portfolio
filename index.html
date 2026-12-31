@@ -2,13 +2,106 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Raven Vincent Gutierrez — IT &amp; Software Developer</title>
     <meta
       name="description"
       content="Portfolio of Raven Vincent M. Gutierrez — BS Information Technology student, TESDA NC II Computer Systems Servicing holder, and mobile/web developer from Quezon City, Philippines."
     />
+    <meta name="author" content="Raven Vincent M. Gutierrez" />
+    <meta name="theme-color" content="#0b1017" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8f8" media="(prefers-color-scheme: light)" />
+
+    <link rel="canonical" href="https://graven1101.github.io/n/" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Raven Vincent Gutierrez" />
+    <meta property="og:title" content="Raven Vincent Gutierrez — IT &amp; Software Developer" />
+    <meta
+      property="og:description"
+      content="BS Information Technology student, TESDA NC II Computer Systems Servicing holder, and mobile/web developer building React Native, React, and PostgreSQL solutions."
+    />
+    <meta property="og:url" content="https://graven1101.github.io/n/" />
+    <meta property="og:image" content="https://graven1101.github.io/n/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Raven Vincent Gutierrez — IT &amp; Software Developer Portfolio" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Raven Vincent Gutierrez — IT &amp; Software Developer" />
+    <meta
+      name="twitter:description"
+      content="BS Information Technology student, TESDA NC II Computer Systems Servicing holder, and mobile/web developer from Quezon City, Philippines."
+    />
+    <meta name="twitter:image" content="https://graven1101.github.io/n/og-image.png" />
+    <meta name="twitter:image:alt" content="Raven Vincent Gutierrez — IT &amp; Software Developer Portfolio" />
+
+    <!-- Prevent theme flash (FOUC) before CSS paints -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://graven1101.github.io/n/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Raven Vincent M. Gutierrez",
+          "alternateName": "Raven Gutierrez",
+          "jobTitle": "IT & Software Developer",
+          "description": "BS Information Technology student, TESDA NC II Computer Systems Servicing holder, and mobile/web developer from Quezon City, Philippines.",
+          "url": "https://graven1101.github.io/n/",
+          "image": "https://graven1101.github.io/n/og-image.png",
+          "email": "mailto:graven1101@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Quezon City",
+            "addressCountry": "PH"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Bestlink College of the Philippines"
+          },
+          "knowsAbout": [
+            "Python",
+            "JavaScript",
+            "TypeScript",
+            "React",
+            "React Native",
+            "Expo",
+            "PostgreSQL",
+            "Computer Systems Servicing"
+          ],
+          "sameAs": [
+            "https://github.com/graven1101"
+          ]
+        }
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,6 +111,18 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="font-family:system-ui,-apple-system,sans-serif;max-width:680px;margin:48px auto;padding:24px;line-height:1.6;color:#f5f8fb;background:#0b1017;">
+        <h1>Raven Vincent M. Gutierrez — IT &amp; Software Developer</h1>
+        <p>BS Information Technology student (Major in Information Management) at Bestlink College of the Philippines, TESDA NC II Computer Systems Servicing holder, and mobile/web developer from Quezon City, Philippines.</p>
+        <p>Core stack: Python, JavaScript, TypeScript, React, React Native, Expo, and PostgreSQL.</p>
+        <p>
+          <a href="mailto:graven1101@gmail.com" style="color:#a8ff5a;">graven1101@gmail.com</a> &middot;
+          <a href="https://github.com/graven1101" style="color:#a8ff5a;">github.com/graven1101</a> &middot;
+          <a href="/n/cv.pdf" style="color:#a8ff5a;">Download Resume (PDF)</a>
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

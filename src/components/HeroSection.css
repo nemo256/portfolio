@@ -182,9 +182,10 @@
 /* ── CTA ── */
 .hero__cta-wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 16px 22px;
   margin-top: 8px;
 }
 .hero__cta {

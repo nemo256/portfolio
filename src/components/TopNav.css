@@ -7,7 +7,7 @@
   right: 0;
   z-index: 300;
   display: grid;
-  grid-template-columns: 150px 1fr 150px;
+  grid-template-columns: 170px 1fr 170px;
   align-items: center;
   padding: 16px 36px;
   transition: background 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
@@ -45,20 +45,20 @@
   user-select: none;
   overflow: visible;
 }
-.topnav__logo-l,
-.topnav__logo-n,
-.topnav__logo-amine,
-.topnav__logo-eggazi {
+.topnav__logo-r,
+.topnav__logo-g,
+.topnav__logo-first-rest,
+.topnav__logo-last-rest {
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.8px;
   line-height: 1;
 }
-.topnav__logo-l      { display: inline-block; color: var(--text); }
-.topnav__logo-amine  { display: inline-flex; overflow: hidden; align-items: baseline; color: var(--gray-200); }
-.topnav__logo-n      { display: inline-block; color: var(--accent); }
-.topnav__logo-eggazi { display: inline-flex; overflow: hidden; align-items: baseline; color: var(--accent); opacity: 0.9; }
+.topnav__logo-r          { display: inline-block; color: var(--text); }
+.topnav__logo-first-rest { display: inline-flex; overflow: hidden; align-items: baseline; color: var(--gray-200); }
+.topnav__logo-g          { display: inline-block; color: var(--accent); }
+.topnav__logo-last-rest  { display: inline-flex; overflow: hidden; align-items: baseline; color: var(--accent); opacity: 0.9; }
 .topnav__logo-overflow {
   display: inline-flex;
   align-items: baseline;
@@ -73,10 +73,9 @@
 /* ═══════════════════════════════
    NAV LINKS — slate glass tubelight pill
    ═══════════════════════════════ */
-.topnav__links {
+.topnav__links-wrap {
   position: relative;
-  display: flex;
-  list-style: none;
+  display: inline-flex;
   align-items: center;
   padding: 5px;
   background: rgba(17, 25, 35, 0.72);
@@ -86,9 +85,17 @@
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
-[data-theme="light"] .topnav__links {
-  background: rgba(255, 255, 255, 0.82);
+[data-theme="light"] .topnav__links-wrap {
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: 0 8px 24px rgba(17, 26, 35, 0.08);
+}
+
+.topnav__links {
+  position: relative;
+  display: flex;
+  list-style: none;
+  align-items: center;
+  z-index: 1;
 }
 
 .topnav__links-hover {
@@ -98,17 +105,18 @@
   background: rgba(var(--accent-rgb), 0.08);
   border-radius: 100px;
   pointer-events: none;
+  z-index: 0;
   transition: left 0.22s cubic-bezier(0.16,1,0.3,1), width 0.22s cubic-bezier(0.16,1,0.3,1), opacity 0.16s ease;
 }
 .topnav__link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 9px 15px;
+  padding: 9px 14px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   color: var(--gray-300);
   text-transform: uppercase;
   border-radius: 100px;
@@ -119,7 +127,7 @@
 .topnav__link:hover   { color: var(--text); }
 .topnav__link--active { color: var(--accent); font-weight: 700; }
 
-/* Tubelight in Electric Lime */
+/* Tubelight in accent color */
 .topnav__tubelight {
   position: absolute;
   inset: 0;
@@ -183,21 +191,21 @@
 .topnav__right-group { display: flex; align-items: center; gap: 10px; }
 
 /* ═══════════════════════════════
-   RESUME BUTTON
+   RESUME BUTTON — Always labeled on desktop for recruiter clarity
    ═══════════════════════════════ */
 .topnav__cv-btn {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   padding: 10px 15px;
-  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
   border-radius: 100px;
   color: var(--text);
   background: var(--surface);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.8px;
-  overflow: hidden;
+  letter-spacing: 1.6px;
   white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
@@ -207,14 +215,14 @@
   background: var(--accent);
   box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.24);
 }
-.topnav__cv-label { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; font-family: var(--font-mono); }
+.topnav__cv-label { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; font-family: var(--font-mono); }
 
 .topnav__cv-icon-only {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   color: var(--accent);
   border-radius: 10px;
 }
@@ -226,7 +234,11 @@
 .topnav__burger {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  width: 44px;
+  height: 44px;
   padding: 10px;
   border-radius: 8px;
   z-index: 400;
@@ -290,7 +302,9 @@
   flex-shrink: 0;
 }
 .drawer__link:first-child { border-top: 1px solid var(--border); }
-.drawer__link:hover { color: var(--accent); transform: translateX(4px); }
+.drawer__link:hover,
+.drawer__link--active { color: var(--accent); }
+.drawer__link:hover { transform: translateX(4px); }
 
 .drawer__separator {
   width: 44px;
@@ -340,25 +354,27 @@
 }
 
 /* ═══════════════════════════════
-   RESPONSIVE
+   RESPONSIVE (synced with MOBILE_QUERY = 780px in TopNav.jsx)
    ═══════════════════════════════ */
-@media (max-width: 1120px) {
-  .topnav { grid-template-columns: 110px 1fr 110px; padding: 14px 24px; }
-  .topnav__link { font-size: 10px; padding: 8px 11px; letter-spacing: 1.2px; }
+@media (max-width: 1160px) {
+  .topnav { grid-template-columns: 140px 1fr 160px; padding: 14px 24px; }
+  .topnav__link { font-size: 10px; padding: 8px 10px; letter-spacing: 1.1px; }
+  .topnav__cv-btn { padding: 9px 12px; font-size: 10px; gap: 6px; }
 }
-@media (max-width: 920px) {
-  .topnav { padding: 12px 18px; grid-template-columns: 80px 1fr 96px; }
-  .topnav--scrolled { padding: 10px 18px; }
-  .topnav__logo-l, .topnav__logo-n, .topnav__logo-amine, .topnav__logo-eggazi { font-size: 24px; }
-  .topnav__link { font-size: 9.5px; padding: 7px 9px; letter-spacing: 0.9px; }
+@media (max-width: 960px) {
+  .topnav { padding: 12px 16px; grid-template-columns: 72px 1fr 144px; }
+  .topnav--scrolled { padding: 10px 16px; }
+  .topnav__logo-r, .topnav__logo-g, .topnav__logo-first-rest, .topnav__logo-last-rest { font-size: 24px; }
+  .topnav__link { font-size: 9.5px; padding: 7px 8px; letter-spacing: 0.7px; }
+  .topnav__theme-btn { width: 36px; height: 36px; }
+  .topnav__cv-btn { padding: 8px 11px; font-size: 9.5px; letter-spacing: 1.1px; }
 }
 @media (max-width: 780px) {
-  .topnav { grid-template-columns: 56px 1fr 48px; padding: 0 14px; height: 58px; }
+  .topnav { grid-template-columns: 56px 1fr 56px; padding: 0 14px; height: 58px; }
   .topnav--scrolled { padding: 0 14px; }
   .topnav__slot-left, .topnav__slot-center, .topnav__slot-right { height: 100%; display: flex; align-items: center; }
   .topnav__slot-center { justify-content: center; }
   .topnav__slot-right  { justify-content: flex-end; }
-  .topnav__logo-l, .topnav__logo-n, .topnav__logo-amine, .topnav__logo-eggazi { font-size: 26px; }
-  .topnav__cv-icon-only { width: 44px; height: 44px; }
+  .topnav__logo-r, .topnav__logo-g, .topnav__logo-first-rest, .topnav__logo-last-rest { font-size: 26px; }
   .topnav__burger-bar { width: 24px; }
 }

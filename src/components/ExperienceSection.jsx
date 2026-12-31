@@ -125,7 +125,7 @@ export default function ExperienceSection() {
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <span className="tl__eyebrow">EXPERIENCE &amp; EDUCATION</span>
-        <h2 className="tl__heading">
+        <h2 id="experience-heading" className="tl__heading">
           CAREER &amp;<br />
           <span className="tl__heading-accent">
             EDUCATION<span className="tl__dot-accent">.</span>
