@@ -17,7 +17,7 @@ export const projects = [
       'Personal finance and budget management mobile app built with React Native and Expo Router, featuring animated spending analytics, category budget limits with alerts, savings goals, transaction tracking, and card management.',
     tags: ['REACT NATIVE', 'EXPO', 'TYPESCRIPT', 'MOBILE UI'],
     demo: '',
-    github: 'https://github.com/graven1101-ship-it/mobileappFINAALICE',
+    github: 'https://github.com/graven1101/mobileappFINAALICE',
     images: [budget1, budget2],
   },
   {
@@ -28,7 +28,7 @@ export const projects = [
       'Multi-module financial operations and accounting web portal covering General Ledger, Accounts Payable, Accounts Receivable, Disbursement, Collection, Budget, and Tax Management with interactive Recharts visualizations and authentication flows.',
     tags: ['REACT', 'TYPESCRIPT', 'VITE', 'TAILWIND CSS', 'RECHARTS'],
     demo: '',
-    github: 'https://github.com/graven1101-ship-it/test',
+    github: 'https://github.com/graven1101/test',
     images: [finance1, finance2],
   },
   {
@@ -39,7 +39,7 @@ export const projects = [
       'Emergency response mobile application built with React Native and Expo, featuring a 10-second haptic SOS countdown trigger, one-tap emergency hotline directory, emergency contacts, and real-time safety updates.',
     tags: ['REACT NATIVE', 'EXPO', 'JAVASCRIPT', 'MOBILE APP'],
     demo: '',
-    github: 'https://github.com/graven1101-ship-it/sosemerhe',
+    github: 'https://github.com/graven1101/sosemerhe',
     images: [sos1, sos2],
   },
   {
@@ -62,7 +62,7 @@ export const projects = [
       'Diagnostic web utility built with Node.js, Express, and pg to verify Neon cloud PostgreSQL connections, inspect server version and timestamps, and list active public schema tables.',
     tags: ['POSTGRESQL', 'NODE.JS', 'EXPRESS', 'NEON DB'],
     demo: '',
-    github: 'https://github.com/graven1101-ship-it/testcon',
+    github: 'https://github.com/graven1101/testcon',
     images: [neon1],
   },
 ];

@@ -15,7 +15,7 @@ const PROFILE_ROWS = [
   { icon: GraduationCap, label: 'EDUCATION',  value: 'Bestlink College (2023–Present)' },
   { icon: ShieldCheck,   label: 'CREDENTIAL', value: 'TESDA NC II · CSS' },
   { icon: Code2,         label: 'CORE STACK', value: 'Python · React Native · JS · PostgreSQL' },
-  { icon: Github,        label: 'GITHUB',     value: '@graven1101-ship-it', href: 'https://github.com/graven1101-ship-it' },
+  { icon: Github,        label: 'GITHUB',     value: '@graven1101', href: 'https://github.com/graven1101' },
 ];
 
 function CountUp({ target, suffix, active }) {

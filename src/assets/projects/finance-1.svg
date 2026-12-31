@@ -76,7 +76,7 @@
     <circle cx="42" cy="721" r="15" fill="#1c2b3a" stroke="#a8ff5a" stroke-opacity="0.4" />
     <text x="42" y="726" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="800" fill="#a8ff5a">RG</text>
     <text x="66" y="718" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#f5f8fb">Accountant View</text>
-    <text x="66" y="734" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">graven1101-ship-it/test</text>
+    <text x="66" y="734" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">graven1101/test</text>
 
     <!-- Main content -->
     <g transform="translate(302, 82)">

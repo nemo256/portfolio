@@ -8,7 +8,7 @@ const EMAIL      = 'graven1101@gmail.com';
 const GMAIL_URL  = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
 const PHONE_DISP = '0963-187-7441';
 const PHONE_HREF = 'tel:+639631877441';
-const GITHUB_URL = 'https://github.com/graven1101-ship-it';
+const GITHUB_URL = 'https://github.com/graven1101';
 
 const BUTTONS = [
   {

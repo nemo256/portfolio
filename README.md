@@ -2,7 +2,7 @@
 
 Personal portfolio of **Raven Vincent M. Gutierrez** — BS Information Technology student, TESDA NC II Computer Systems Servicing holder, and mobile/web developer from Quezon City, Philippines.
 
-**Live Site:** [https://graven1101-ship-it.github.io/n/](https://graven1101-ship-it.github.io/n/)
+**Live Site:** [https://graven1101.github.io/n/](https://graven1101.github.io/n/)
 
 ## Features & Sections
 
@@ -21,11 +21,11 @@ Personal portfolio of **Raven Vincent M. Gutierrez** — BS Information Technolo
 
 | Project | Category | Tech Stack | Repository |
 | --- | --- | --- | --- |
-| **Budget Tracker** | Mobile App (2026) | React Native, Expo, TypeScript | [mobileappFINAALICE](https://github.com/graven1101-ship-it/mobileappFINAALICE) |
-| **Financial Management System** | Web Dashboard (2026) | React, TypeScript, Vite, Tailwind CSS, Recharts | [test](https://github.com/graven1101-ship-it/test) |
-| **SOS Emergency** | Mobile App (2025) | React Native, Expo, JavaScript | [sosemerhe](https://github.com/graven1101-ship-it/sosemerhe) |
+| **Budget Tracker** | Mobile App (2026) | React Native, Expo, TypeScript | [mobileappFINAALICE](https://github.com/graven1101/mobileappFINAALICE) |
+| **Financial Management System** | Web Dashboard (2026) | React, TypeScript, Vite, Tailwind CSS, Recharts | [test](https://github.com/graven1101/test) |
+| **SOS Emergency** | Mobile App (2025) | React Native, Expo, JavaScript | [sosemerhe](https://github.com/graven1101/sosemerhe) |
 | **Bong D' Barbershop** | School Project — Team Leader Programmer (2025) | Appointment System, PostgreSQL, JavaScript | Contract available upon request |
-| **Neon PostgreSQL Tester** | Database Utility (2025) | Node.js, Express, PostgreSQL, Neon DB | [testcon](https://github.com/graven1101-ship-it/testcon) |
+| **Neon PostgreSQL Tester** | Database Utility (2025) | Node.js, Express, PostgreSQL, Neon DB | [testcon](https://github.com/graven1101/testcon) |
 
 ## Certifications
 
@@ -43,7 +43,7 @@ Personal portfolio of **Raven Vincent M. Gutierrez** — BS Information Technolo
 ## Local Development
 
 ```bash
-git clone https://github.com/graven1101-ship-it/n.git
+git clone https://github.com/graven1101/n.git
 cd n
 npm install
 npm run dev
@@ -63,4 +63,4 @@ Pushes to `main` or `master` automatically build the site (`dist/`) and deploy i
 ## Contact
 
 - **Email:** [graven1101@gmail.com](mailto:graven1101@gmail.com)
-- **GitHub:** [github.com/graven1101-ship-it](https://github.com/graven1101-ship-it)
+- **GitHub:** [github.com/graven1101](https://github.com/graven1101)

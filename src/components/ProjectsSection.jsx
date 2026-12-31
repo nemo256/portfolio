@@ -269,12 +269,12 @@ export default function ProjectsSection() {
         <p className="proj-section__subtitle">
           Real mobile apps, web dashboards, school systems, and database utilities from{' '}
           <a
-            href="https://github.com/graven1101-ship-it"
+            href="https://github.com/graven1101"
             target="_blank"
             rel="noreferrer"
             className="proj-section__gh-link"
           >
-            github.com/graven1101-ship-it <ArrowUpRight size={14} aria-hidden="true" />
+            github.com/graven1101 <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </p>
       </motion.div>
