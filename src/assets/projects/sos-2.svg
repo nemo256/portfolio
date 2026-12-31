@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="s2Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1620" />
+      <stop offset="100%" stop-color="#0b1017" />
+    </linearGradient>
+    <radialGradient id="s2Glow" cx="30%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#a8ff5a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#a8ff5a" stop-opacity="0" />
+    </radialGradient>
+    <filter id="s2Sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#s2Bg)" />
+  <rect width="1600" height="900" fill="url(#s2Glow)" />
+
+  <!-- Phone 1: Contacts -->
+  <g transform="translate(132, 86)" filter="url(#s2Sh)">
+    <rect width="376" height="728" rx="48" fill="#151f2b" stroke="#3f4c59" stroke-width="2" />
+    <rect x="14" y="14" width="348" height="700" rx="38" fill="#0d141d" />
+    <rect x="134" y="28" width="108" height="24" rx="12" fill="#070a0f" />
+
+    <text x="38" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#a8ff5a">CONTACTS.JSX</text>
+    <text x="38" y="128" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="26" font-weight="800" fill="#f5f8fb">Trusted Contacts</text>
+
+    <g transform="translate(32, 160)">
+      <rect width="312" height="90" rx="20" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.32" />
+      <circle cx="42" cy="45" r="24" fill="#16291a" />
+      <text x="42" y="51" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16" font-weight="800" fill="#a8ff5a">EC</text>
+      <text x="78" y="38" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#f5f8fb">Primary Family</text>
+      <text x="78" y="58" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">SMS + Auto-call</text>
+      <circle cx="276" cy="45" r="18" fill="#a8ff5a" />
+      <text x="276" y="49" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#0b1017">GO</text>
+    </g>
+
+    <g transform="translate(32, 266)">
+      <rect width="312" height="90" rx="20" fill="#111923" stroke="#2b3540" />
+      <circle cx="42" cy="45" r="24" fill="#172436" />
+      <text x="42" y="51" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16" font-weight="800" fill="#7ac6ff">MD</text>
+      <text x="78" y="38" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#f5f8fb">Medical Contact</text>
+      <text x="78" y="58" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">Priority alert</text>
+      <circle cx="276" cy="45" r="18" fill="#1c252f" stroke="#7ac6ff" stroke-opacity="0.4" />
+      <text x="276" y="49" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#7ac6ff">GO</text>
+    </g>
+
+    <g transform="translate(32, 372)">
+      <rect width="312" height="90" rx="20" fill="#111923" stroke="#2b3540" />
+      <circle cx="42" cy="45" r="24" fill="#29151c" />
+      <text x="42" y="51" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16" font-weight="800" fill="#ff7b7b">BR</text>
+      <text x="78" y="38" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#f5f8fb">Barangay Desk</text>
+      <text x="78" y="58" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">Local responder</text>
+      <circle cx="276" cy="45" r="18" fill="#1c252f" stroke="#ff7b7b" stroke-opacity="0.4" />
+      <text x="276" y="49" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#ff7b7b">GO</text>
+    </g>
+
+    <rect x="32" y="502" width="312" height="106" rx="20" fill="#111923" stroke="#2b3540" stroke-dasharray="6 5" />
+    <text x="188" y="548" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e6edf3">+ Add Emergency Contact</text>
+    <text x="188" y="574" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#768594">Synced for quick SOS alerts</text>
+
+    <rect x="136" y="672" width="104" height="5" rx="2.5" fill="#3f4c59" />
+  </g>
+
+  <!-- Phone 2: Updates & Profile -->
+  <g transform="translate(566, 86)" filter="url(#s2Sh)">
+    <rect width="376" height="728" rx="48" fill="#151f2b" stroke="#3f4c59" stroke-width="2" />
+    <rect x="14" y="14" width="348" height="700" rx="38" fill="#0d141d" />
+    <rect x="134" y="28" width="108" height="24" rx="12" fill="#070a0f" />
+
+    <text x="38" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#7ac6ff">UPDATES &amp; PROFILE</text>
+    <text x="38" y="128" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="26" font-weight="800" fill="#f5f8fb">Safety Status</text>
+
+    <!-- Status banner -->
+    <rect x="32" y="156" width="312" height="122" rx="22" fill="#122117" stroke="#a8ff5a" stroke-opacity="0.38" />
+    <circle cx="62" cy="190" r="8" fill="#a8ff5a" />
+    <text x="80" y="195" font-family="'DM Mono', ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#a8ff5a">SYSTEM READY</text>
+    <text x="54" y="232" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="#f5f8fb">All Hotlines Available</text>
+    <text x="54" y="256" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">Emergency routes configured</text>
+
+    <!-- Safety Feed -->
+    <g transform="translate(32, 298)">
+      <rect width="312" height="96" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="22" y="30" font-family="'DM Mono', ui-monospace, monospace" font-size="10" letter-spacing="1.3" fill="#ffd93d">ALERT FEED</text>
+      <text x="22" y="56" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Weather Advisory</text>
+      <text x="22" y="76" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" fill="#9baab8">Keep backup hotlines accessible</text>
+    </g>
+
+    <!-- Profile Summary Card -->
+    <g transform="translate(32, 412)">
+      <rect width="312" height="196" rx="20" fill="#111923" stroke="#2b3540" />
+      <text x="22" y="32" font-family="'DM Mono', ui-monospace, monospace" font-size="10" letter-spacing="1.3" fill="#7ac6ff">PROFILE.JSX</text>
+      <circle cx="52" cy="76" r="22" fill="#1c252f" stroke="#a8ff5a" stroke-opacity="0.45" />
+      <text x="52" y="82" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="800" fill="#a8ff5a">ID</text>
+      <text x="86" y="72" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16" font-weight="700" fill="#f5f8fb">Medical &amp; ID Card</text>
+      <text x="86" y="92" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#768594">Ready for responders</text>
+      <line x1="22" y1="114" x2="290" y2="114" stroke="#1c252f" />
+      <text x="22" y="142" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">NAVIGATION</text>
+      <text x="290" y="142" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#a8ff5a">Expo Router</text>
+      <text x="22" y="172" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">PLATFORM</text>
+      <text x="290" y="172" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#e6edf3">Android · iOS</text>
+    </g>
+
+    <rect x="136" y="672" width="104" height="5" rx="2.5" fill="#3f4c59" />
+  </g>
+
+  <!-- Right Copy -->
+  <g transform="translate(1038, 240)">
+    <rect width="212" height="32" rx="16" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.35" />
+    <text x="106" y="21" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.6" fill="#a8ff5a">SCREEN SHOWCASE 02</text>
+    <text x="0" y="96" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="-1.6" fill="#f5f8fb">Contacts &amp;</text>
+    <text x="0" y="152" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="-1.6" fill="#a8ff5a">Safety Updates.</text>
+    <text x="0" y="214" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" fill="#9baab8">Built with Expo Router, BottomNavigation,</text>
+    <text x="0" y="244" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" fill="#9baab8">direct Linking calls, and emergency</text>
+    <text x="0" y="274" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" fill="#9baab8">vibration feedback in JavaScript.</text>
+  </g>
+</svg>

@@ -6,11 +6,13 @@ import { useTheme } from './ThemeContext.jsx';
 import './TopNav.css';
 
 const NAV_LINKS = [
-  { label: 'HOME',       href: '#home' },
-  { label: 'ABOUT',      href: '#about' },
-  { label: 'PROJECTS',   href: '#projects' },
-  { label: 'EXPERIENCE', href: '#experience' },
-  { label: 'SKILLS',     href: '#skills' },
+  { label: 'HOME',         href: '#home' },
+  { label: 'ABOUT',        href: '#about' },
+  { label: 'CERTIFICATES', href: '#certificate' },
+  { label: 'PROJECTS',     href: '#projects' },
+  { label: 'EXPERIENCE',   href: '#experience' },
+  { label: 'SKILLS',       href: '#skills' },
+  { label: 'CONTACT',      href: '#contact' },
 ];
 
 function DocIcon({ size = 20 }) {
@@ -66,14 +68,14 @@ function TubelightLinks({ activeTab, setActiveTab, onNav }) {
   );
 }
 
-/* ── Logo: LN default → LAMINE NEGGAZI on hover with TextScramble ── */
+/* ── Logo: RG default → RAVEN VINCENT GUTIERREZ on hover with TextScramble ── */
 function LogoExpand({ onClick }) {
   const [hovered, setHovered] = useState(false);
   const [scrambleTrigger, setScrambleTrigger] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 640);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 720);
 
   useEffect(() => {
-    const c = () => setIsMobile(window.innerWidth <= 640);
+    const c = () => setIsMobile(window.innerWidth <= 720);
     window.addEventListener('resize', c);
     return () => window.removeEventListener('resize', c);
   }, []);
@@ -94,9 +96,7 @@ function LogoExpand({ onClick }) {
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}>
       <a href="#home" className="topnav__logo-anchor" onClick={onClick}>
-
-        {/* ── LAMINE group: L always visible, AMINE expands ── */}
-        {/* L — slightly muted */}
+        {/* R — always visible */}
         <TextScramble
           as="span"
           className="topnav__logo-l"
@@ -105,14 +105,14 @@ function LogoExpand({ onClick }) {
           duration={0.5}
           onScrambleComplete={() => setScrambleTrigger(false)}
         >
-          L
+          R
         </TextScramble>
 
-        {/* AMINE — slides in on hover with scramble */}
+        {/* AVEN — slides in on hover */}
         <span className="topnav__logo-overflow">
           <AnimatePresence>
             {hovered && (
-              <motion.span key="amine" className="topnav__logo-amine"
+              <motion.span key="aven" className="topnav__logo-amine"
                 initial={{ width: 0, opacity: 0 }}
                 animate={{ width: 'auto', opacity: 1 }}
                 exit={{ width: 0, opacity: 0 }}
@@ -128,7 +128,7 @@ function LogoExpand({ onClick }) {
                     speed={0.025}
                     duration={0.55}
                   >
-                    AMINE
+                    AVEN
                   </TextScramble>
                 </motion.span>
               </motion.span>
@@ -136,16 +136,38 @@ function LogoExpand({ onClick }) {
           </AnimatePresence>
         </span>
 
-        {/* spacer */}
+        {/* VINCENT — slides in before the surname */}
         <AnimatePresence>
           {hovered && (
-            <motion.span key="sp" style={{ display: 'inline-block', flexShrink: 0 }}
-              initial={{ width: 0 }} animate={{ width: 11 }} exit={{ width: 0 }}
-              transition={{ duration: 0.32 }} />
+            <motion.span
+              key="vincent"
+              style={{ display: 'inline-flex', flexShrink: 0, overflow: 'hidden' }}
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: 'auto', opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1], delay: 0.04 }}
+            >
+              <motion.span
+                style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
+                initial={{ x: -14, skewX: -8 }}
+                animate={{ x: 0, skewX: 0 }}
+                exit={{ x: -14, skewX: -8 }}
+                transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1], delay: 0.04 }}
+              >
+                <TextScramble
+                  as="span"
+                  trigger={scrambleTrigger}
+                  speed={0.025}
+                  duration={0.55}
+                >
+                  &nbsp;VINCENT&nbsp;
+                </TextScramble>
+              </motion.span>
+            </motion.span>
           )}
         </AnimatePresence>
 
-        {/* ── NEGGAZI group: N always visible, EGGAZI expands ── */}
+        {/* G — always visible */}
         <TextScramble
           as="span"
           className="topnav__logo-n"
@@ -153,13 +175,14 @@ function LogoExpand({ onClick }) {
           speed={0.03}
           duration={0.5}
         >
-          N
+          G
         </TextScramble>
 
+        {/* UTIERREZ — slides in on hover */}
         <span className="topnav__logo-overflow">
           <AnimatePresence>
             {hovered && (
-              <motion.span key="eggazi" className="topnav__logo-eggazi"
+              <motion.span key="utierrez" className="topnav__logo-eggazi"
                 initial={{ width: 0, opacity: 0 }}
                 animate={{ width: 'auto', opacity: 1 }}
                 exit={{ width: 0, opacity: 0 }}
@@ -175,7 +198,7 @@ function LogoExpand({ onClick }) {
                     speed={0.025}
                     duration={0.55}
                   >
-                    EGGAZI
+                    UTIERREZ
                   </TextScramble>
                 </motion.span>
               </motion.span>
@@ -239,7 +262,7 @@ function ThemeToggle({ drawer = false }) {
 
 /* ── Resume: icon only, label on hover ── */
 function ResumeButton({ isMobile }) {
-  const URL = '/cv.pdf';
+  const URL = `${import.meta.env.BASE_URL}cv.pdf`;
   if (isMobile) {
     return (
       <a href={URL} target="_blank" rel="noreferrer"
@@ -269,7 +292,7 @@ function ResumeButton({ isMobile }) {
 export default function TopNav() {
   const [scrolled,  setScrolled]  = useState(false);
   const [menuOpen,  setMenuOpen]  = useState(false);
-  const [isMobile,  setIsMobile]  = useState(window.innerWidth <= 640);
+  const [isMobile,  setIsMobile]  = useState(window.innerWidth <= 720);
   const [activeTab, setActiveTab] = useState('HOME');
   const [navHeight, setNavHeight] = useState(58);
   const navRef = useRef(null);
@@ -295,11 +318,13 @@ export default function TopNav() {
   // Track which section is in view and update the active tab
   useEffect(() => {
     const sectionMap = {
-      home:       'HOME',
-      about:      'ABOUT',
-      projects:   'PROJECTS',
-      experience: 'EXPERIENCE',
-      skills:     'SKILLS',
+      home:        'HOME',
+      about:       'ABOUT',
+      certificate: 'CERTIFICATES',
+      projects:    'PROJECTS',
+      experience:  'EXPERIENCE',
+      skills:      'SKILLS',
+      contact:     'CONTACT',
     };
 
     const observers = [];
@@ -319,10 +344,20 @@ export default function TopNav() {
       observers.push(obs);
     });
 
-    return () => observers.forEach(o => o.disconnect());
+    const onScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveTab('CONTACT');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      observers.forEach(o => o.disconnect());
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
   useEffect(() => {
-    const c = () => setIsMobile(window.innerWidth <= 640);
+    const c = () => setIsMobile(window.innerWidth <= 720);
     window.addEventListener('resize', c);
     return () => window.removeEventListener('resize', c);
   }, []);

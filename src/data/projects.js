@@ -1,130 +1,68 @@
-/* ============================================================
-   src/data/projects.js
-   ============================================================
-   HOW TO ADD YOUR OWN IMAGES:
-   1. Place images in src/assets/<projectId>/<n>.png
-      e.g.  src/assets/1/1.png, src/assets/1/2.png ...
-   2. Import them at the top of this file:
-        import p1_1 from '../assets/1/1.png';
-        import p1_2 from '../assets/1/2.png';
-   3. Replace the picsum URLs below with the imported variables.
-
-   HOW TO HIDE A BUTTON:
-   - Leave demo or github as an empty string '' or remove the key
-     entirely — the button will not render.
-   ============================================================ */
-
-// ── Uncomment and fill in when you have real images: ──────────
-// import p1_1 from '../assets/1/1.png';
-// import p1_2 from '../assets/1/2.png';
-// import p2_1 from '../assets/2/1.png';
-// ... etc.
-
-import p1_1 from '../assets/1/1.png';
-import p1_2 from '../assets/1/2.png';
-import p1_3 from '../assets/1/3.png';
-
-import p2_1 from '../assets/2/1.png';
-import p2_2 from '../assets/2/2.png';
-
-import p3_1 from '../assets/3/1.png';
-import p3_2 from '../assets/3/2.png';
-import p3_3 from '../assets/3/3.png';
-import p3_4 from '../assets/3/4.png';
-import p3_5 from '../assets/3/5.png';
-
-import p4_1 from '../assets/4/1.png';
-import p4_2 from '../assets/4/2.png';
-
-import p5_1 from '../assets/5/1.png';
-import p5_2 from '../assets/5/2.png';
-
-import p6_1 from '../assets/6/1.png';
-import p6_2 from '../assets/6/2.png';
-import p6_3 from '../assets/6/3.png';
-import p6_4 from '../assets/6/4.png';
-import p6_5 from '../assets/6/5.png';
-import p6_6 from '../assets/6/6.png';
+import budget1 from '../assets/projects/budget-1.svg';
+import budget2 from '../assets/projects/budget-2.svg';
+import finance1 from '../assets/projects/finance-1.svg';
+import finance2 from '../assets/projects/finance-2.svg';
+import sos1 from '../assets/projects/sos-1.svg';
+import sos2 from '../assets/projects/sos-2.svg';
+import barbershop1 from '../assets/projects/barbershop-1.svg';
+import barbershop2 from '../assets/projects/barbershop-2.svg';
+import neon1 from '../assets/projects/neon-1.svg';
 
 export const projects = [
   {
     id: 1,
-    title: 'SGT',
-    description: 'SGT (Société Géante en Travaux) is a leading supplier of high quality products across Algeria',
-    tags: ['NEXTJS', 'REACT', 'NODEJS', 'TAILWIND'],
-    demo: 'https://sgt21.vercel.app/',
-    github: 'https://github.com/nemo256/sgt',
-    images: [
-      p1_1,
-      p1_2,
-      p1_3,
-    ],
+    title: 'BUDGET TRACKER',
+    category: 'MOBILE APP · 2026',
+    description:
+      'Personal finance and budget management mobile app built with React Native and Expo Router, featuring animated spending analytics, category budget limits with alerts, savings goals, transaction tracking, and card management.',
+    tags: ['REACT NATIVE', 'EXPO', 'TYPESCRIPT', 'MOBILE UI'],
+    demo: '',
+    github: 'https://github.com/graven1101/mobileappFINAALICE',
+    images: [budget1, budget2],
   },
   {
     id: 2,
-    title: 'EKRILI',
-    description: 'EKRILI makes finding and renting homes in Algeria easy and secure',
-    tags: ['REACT', 'NODEJS', 'TAILWIND'],
-    demo: 'https://ekrili21.vercel.app/',
-    github: 'https://github.com/nemo256/ekrili',
-    images: [
-      p2_1,
-      p2_2,
-    ],
+    title: 'FINANCIAL MANAGEMENT SYSTEM',
+    category: 'WEB DASHBOARD · 2026',
+    description:
+      'Multi-module financial operations and accounting web portal covering General Ledger, Accounts Payable, Accounts Receivable, Disbursement, Collection, Budget, and Tax Management with interactive Recharts visualizations and authentication flows.',
+    tags: ['REACT', 'TYPESCRIPT', 'VITE', 'TAILWIND CSS', 'RECHARTS'],
+    demo: '',
+    github: 'https://github.com/graven1101/test',
+    images: [finance1, finance2],
   },
   {
     id: 3,
-    title: 'DASHRECOURS',
-    description: 'Modern Website to manage recourse in a university',
-    tags: ['PHP', 'MYSQL'],
+    title: 'SOS EMERGENCY',
+    category: 'MOBILE APP · 2025',
+    description:
+      'Emergency response mobile application built with React Native and Expo, featuring a 10-second haptic SOS countdown trigger, one-tap emergency hotline directory, emergency contacts, and real-time safety updates.',
+    tags: ['REACT NATIVE', 'EXPO', 'JAVASCRIPT', 'MOBILE APP'],
     demo: '',
-    github: 'https://github.com/nemo256/DashRecours',
-    images: [
-      p3_1,
-      p3_2,
-      p3_3,
-      p3_4,
-      p3_5,
-    ],
+    github: 'https://github.com/graven1101/sosemerhe',
+    images: [sos1, sos2],
   },
   {
     id: 4,
-    title: 'HOTEL',
-    description: 'A modern hotel reservation app designed to make booking stays simple and fast',
-    tags: ['NEXTJS', 'REACT', 'NODEJS', 'TAILWIND'],
-    demo: 'https://hotel21.vercel.app/',
-    github: 'https://github.com/nemo256/hotel',
-    images: [
-      p4_1,
-      p4_2,
-    ],
+    title: "BONG D' BARBERSHOP",
+    category: 'SCHOOL PROJECT · TEAM LEADER PROGRAMMER · 2025',
+    description:
+      "Appointment management system developed to streamline day-to-day bookings, customer scheduling, and queue operations for Bong D' Barbershop. Led the development team as Team Leader Programmer.",
+    tags: ['APPOINTMENT SYSTEM', 'POSTGRESQL', 'JAVASCRIPT', 'TEAM LEAD'],
+    demo: '',
+    github: '',
+    note: 'Contract available for verification upon request',
+    images: [barbershop1, barbershop2],
   },
   {
     id: 5,
-    title: 'QAFILATY',
-    description: 'Qafilaty is a smart system for managing and tracking parcels in real time',
-    tags: ['React', 'Grafana', 'Docker'],
-    demo: 'https://qafilaty-test.vercel.app/',
-    github: 'https://github.com/nemo256/qafilaty-test',
-    images: [
-      p5_1,
-      p5_2,
-    ],
-  },
-  {
-    id: 6,
-    title: 'ARCHY',
-    description: 'An automatic full arch linux installation script using my setup.',
-    tags: ['LINUX','AUTOMATION', 'BASH', 'C'],
+    title: 'NEON POSTGRESQL TESTER',
+    category: 'DATABASE UTILITY · 2025',
+    description:
+      'Diagnostic web utility built with Node.js, Express, and pg to verify Neon cloud PostgreSQL connections, inspect server version and timestamps, and list active public schema tables.',
+    tags: ['POSTGRESQL', 'NODE.JS', 'EXPRESS', 'NEON DB'],
     demo: '',
-    github: 'https://github.com/nemo256/archy',
-    images: [
-      p6_1,
-      p6_2,
-      p6_3,
-      p6_4,
-      p6_5,
-      p6_6,
-    ],
+    github: 'https://github.com/graven1101/testcon',
+    images: [neon1],
   },
 ];

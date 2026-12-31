@@ -1,7 +1,9 @@
 .loader {
   position: fixed;
   inset: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.1), transparent 34rem),
+    var(--bg);
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -12,109 +14,101 @@
 
 .loader__bar-track {
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: rgba(128,128,128,0.08);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--border);
   overflow: hidden;
 }
 .loader__bar-fill {
   height: 100%;
-  background: var(--text);
-  transition: width 0.5s ease;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.65);
+  transition: width 0.4s ease;
 }
 
-/* ── Center ── */
 .loader__center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .loader__name-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
+  gap: 4px;
 }
 
-/* LAMINE wrapper — relative for star positioning */
 .loader__name-first-wrap {
   position: relative;
   display: block;
-  line-height: 0.95;
+  line-height: 0.94;
 }
 
-/* LAMINE — shimmer gradient */
 .loader__name-first {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(64px, 14vw, 150px);
-  letter-spacing: clamp(8px, 2.5vw, 24px);
-  line-height: 0.95;
+  font-weight: 800;
+  font-size: clamp(56px, 12vw, 128px);
+  letter-spacing: clamp(2px, 1vw, 8px);
+  line-height: 0.96;
   will-change: transform, opacity;
-  /* Dark mode shimmer: bright white sweep */
   background: linear-gradient(
     105deg,
-    #ffffff  0%,
-    #c0c0c0  18%,
-    #ffffff  35%,
-    #ffffff  50%,
-    #d4d4d4  68%,
-    #ffffff  82%,
-    #ffffff  100%
+    #f5f8fb 0%,
+    var(--accent) 26%,
+    #f5f8fb 52%,
+    var(--accent-secondary) 74%,
+    #f5f8fb 100%
   );
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: lamine-shimmer 4s linear infinite;
-  filter: drop-shadow(0 0 16px rgba(128,128,128,0.2));
+  animation: name-shimmer 3.8s linear infinite;
+  filter: drop-shadow(0 0 22px rgba(var(--accent-rgb), 0.22));
 }
-/* Light mode shimmer: dark charcoal sweep — matches FULL-STACK / CAREER gray */
+
 [data-theme="light"] .loader__name-first {
   background: linear-gradient(
     105deg,
-    #212121  0%,
-    #616161  18%,
-    #212121  35%,
-    #212121  50%,
-    #424242  68%,
-    #212121  82%,
-    #212121  100%
+    #111a23 0%,
+    var(--accent) 30%,
+    #111a23 58%,
+    var(--accent-secondary) 80%,
+    #111a23 100%
   );
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  filter: none;
 }
 
-/* NEGGAZI */
 .loader__name-last {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(64px, 14vw, 150px);
-  letter-spacing: clamp(8px, 2.5vw, 24px);
+  font-weight: 800;
+  font-size: clamp(46px, 9.5vw, 108px);
+  letter-spacing: clamp(-1px, 0.3vw, 2px);
   color: var(--text);
-  line-height: 0.95;
+  line-height: 0.96;
   will-change: transform, opacity;
-  padding-left: clamp(8px, 2.5vw, 24px);
-  -webkit-text-stroke: 1px rgba(128,128,128,0.15);
 }
 
-/* Diamond star dots on LAMINE */
 .loader__star {
   position: absolute;
-  color: rgba(255, 255, 255, 0.72);
-  animation: star-twinkle var(--dur, 2.8s) ease-in-out infinite,
-             star-drift    var(--dur, 2.8s) ease-in-out infinite;
+  color: var(--accent);
+  animation:
+    star-twinkle var(--dur, 2.8s) ease-in-out infinite,
+    star-drift var(--dur, 2.8s) ease-in-out infinite;
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-[data-theme="light"] .loader__star {
-  color: rgba(0, 0, 0, 0.55);
 }
 .loader__star svg {
   width: 100%;
@@ -123,21 +117,26 @@
 }
 
 .loader__role {
-  font-family: var(--font-body);
-  font-size: clamp(14px, 2.2vw, 22px);
-  font-weight: 700;
-  letter-spacing: clamp(6px, 2vw, 14px);
-  color: var(--gray-400);
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1.5vw, 14px);
+  font-weight: 500;
+  letter-spacing: clamp(2.5px, 0.8vw, 6px);
+  color: var(--gray-300);
   text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(var(--accent-rgb), 0.06);
   will-change: transform, opacity;
 }
 
 .loader__percentage {
   position: absolute;
-  bottom: 32px;
+  bottom: 28px;
   right: 32px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--gray-600);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
   letter-spacing: 2px;
 }

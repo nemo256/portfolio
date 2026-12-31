@@ -43,7 +43,7 @@ export default function AvatarBeam({ active, dark, ringRef }) {
       const cy  = s / 2;
       const r   = ringSize / 2;          // exact ring radius from live measurement
       const bw  = active ? 6.5 : 3.5;
-      const col = dark ? '255,255,255' : '0,0,0';
+      const col = dark ? '168,255,90' : '61,153,24';
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, s, s);
 

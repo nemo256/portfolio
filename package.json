@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && rm -rf docs && mv dist docs && cp CNAME docs/CNAME || true",
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

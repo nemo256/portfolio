@@ -1,70 +1,100 @@
-/* SkillsSection.jsx */
+/* SkillsSection.jsx — Aligned with Raven's resume technical & soft skills */
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import './SkillsSection.css';
 
 const CATEGORIES = [
-  { label: 'LANGUAGES',              items: ['JAVASCRIPT', 'PYTHON', 'C', 'C++'] },
-  { label: 'FRAMEWORKS & LIBRARIES', items: ['REACT', 'NEXT.JS', 'NODE.JS', 'TAILWIND'] },
-  { label: 'DATABASES',              items: ['POSTGRESQL', 'ORACLE'] },
-  { label: 'DEVOPS & TOOLS',         items: ['GIT', 'DOCKER', 'LINUX', 'BASH', 'FIGMA'] },
+  {
+    index: '01',
+    label: 'LANGUAGES & FRAMEWORKS',
+    items: ['PYTHON', 'JAVASCRIPT', 'REACT NATIVE', 'TYPESCRIPT', 'REACT', 'EXPO'],
+  },
+  {
+    index: '02',
+    label: 'DATABASE & SYSTEMS',
+    items: ['POSTGRESQL', 'COMPUTER SYSTEMS SERVICING', 'AZURE AI FUNDAMENTALS', 'CYBERSECURITY BASICS'],
+  },
+  {
+    index: '03',
+    label: 'TOOLS & WORKFLOW',
+    items: ['GIT', 'GITHUB', 'VS CODE', 'VITE', 'TAILWIND CSS'],
+  },
+  {
+    index: '04',
+    label: 'SOFT SKILLS',
+    items: ['CRITICAL THINKING', 'GENERAL MANAGING', 'TEAM COLLABORATION', 'FAST LEARNER', 'TEAM LEADERSHIP'],
+  },
 ];
 
 function SkillPill({ item, index, inView }) {
   return (
     <motion.span
       className="skills__pill"
-      initial={{ opacity: 0, scale: 0.7, y: 14 }}
-      animate={inView
-        ? { opacity: 1, scale: 1, y: 0 }
-        : { opacity: 0, scale: 0.7, y: 14 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: index * 0.05 }}
-      whileHover={{ scale: 1.08, y: -3 }}
-      whileTap={{ scale: 0.95 }}
+      initial={{ opacity: 0, scale: 0.85, y: 12 }}
+      animate={inView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: index * 0.04 }}
+      whileHover={{ y: -2 }}
     >
       <span className="skills__pill-inner">{item}</span>
     </motion.span>
   );
 }
 
-function Category({ label, items, inView }) {
+function Category({ index, label, items, inView, catIdx }) {
   return (
-    <div className="skills__cat">
-      <motion.span className="skills__cat-label"
-        initial={{ opacity: 0, x: -20 }}
-        animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-        {label}
-      </motion.span>
+    <motion.div
+      className="skills__cat"
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: catIdx * 0.08 }}
+    >
+      <div className="skills__cat-head">
+        <span className="skills__cat-index">{index}</span>
+        <span className="skills__cat-label">{label}</span>
+      </div>
       <div className="skills__cat-pills">
         {items.map((item, i) => (
           <SkillPill key={item} item={item} index={i} inView={inView} />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export default function SkillsSection() {
   const ref          = useRef(null);
-  const inView       = useInView(ref, { once: false, margin: '-80px' });
+  const inView       = useInView(ref, { once: true, margin: '-80px' });
   const headerRef    = useRef(null);
-  const headerInView = useInView(headerRef, { once: false, margin: '-80px' });
+  const headerInView = useInView(headerRef, { once: true, margin: '-80px' });
 
   return (
-    <div className="skills" id="skills" ref={ref}>
-      <div className="skills__header" ref={headerRef}>
-        <motion.h2 className="skills__heading"
-          initial={{ opacity: 0, scale: 0.88, y: 24 }}
-          animate={headerInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.88, y: 24 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-          <span className="skills__heading-accent">SKILLS</span>
-        </motion.h2>
-      </div>
+    <div className="skills" ref={ref}>
+      <motion.div
+        className="skills__header"
+        ref={headerRef}
+        initial={{ opacity: 0, y: 24 }}
+        animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <span className="skills__eyebrow">CAPABILITIES</span>
+        <h2 className="skills__heading">
+          SKILLS &amp;{' '}
+          <span className="skills__heading-accent">
+            STACK<span className="skills__dot">.</span>
+          </span>
+        </h2>
+      </motion.div>
 
       <div className="skills__grid">
-        {CATEGORIES.map((cat) => (
-          <Category key={cat.label} label={cat.label} items={cat.items} inView={inView} />
+        {CATEGORIES.map((cat, idx) => (
+          <Category
+            key={cat.label}
+            index={cat.index}
+            label={cat.label}
+            items={cat.items}
+            inView={inView}
+            catIdx={idx}
+          />
         ))}
       </div>
     </div>

@@ -30,7 +30,7 @@ export default function ParticleBackground() {
     window.addEventListener('mousemove', onMove);
 
     // ── Nodes (floating dots) ─────────────────────────────────
-    const NODE_COUNT = 60;
+    const NODE_COUNT = 48;
     const nodes = Array.from({ length: NODE_COUNT }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
@@ -64,10 +64,10 @@ export default function ParticleBackground() {
       const W = canvas.width;
       const H = canvas.height;
       const light = isLight();
-      const c = light ? '0,0,0' : '255,255,255';
+      const c = light ? '42,57,68' : '168,255,90';
 
       // Grid
-      ctx.strokeStyle = `rgba(${c},0.04)`;
+      ctx.strokeStyle = `rgba(${c},0.035)`;
       ctx.lineWidth = 1;
       for (let x = 0; x <= W; x += GRID) {
         ctx.beginPath();
