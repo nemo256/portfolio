@@ -5,6 +5,7 @@ import { Mail, Phone, Github, MapPin } from 'lucide-react';
 import './GetInTouch.css';
 
 const EMAIL      = 'graven1101@gmail.com';
+const GMAIL_URL  = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
 const PHONE_DISP = '0963-187-7441';
 const PHONE_HREF = 'tel:+639631877441';
 const GITHUB_URL = 'https://github.com/graven1101-ship-it';
@@ -12,7 +13,8 @@ const GITHUB_URL = 'https://github.com/graven1101-ship-it';
 const BUTTONS = [
   {
     label: 'EMAIL ME',
-    href: `mailto:${EMAIL}`,
+    href: GMAIL_URL,
+    external: true,
     primary: true,
     icon: <Mail size={18} strokeWidth={2.2} aria-hidden="true" />,
   },
@@ -70,7 +72,7 @@ export default function GetInTouch() {
               key={label}
               href={href}
               target={external ? '_blank' : undefined}
-              rel={external ? 'noreferrer' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
               className={`git-btn${primary ? ' git-btn--primary' : ''}`}
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.97 }}

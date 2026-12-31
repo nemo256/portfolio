@@ -44,7 +44,6 @@
 }
 
 /* ── Avatar ── */
-.hero__avatar { cursor: none; }
 
 .hero__avatar-beam-wrap {
   position: relative;

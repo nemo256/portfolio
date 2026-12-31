@@ -22,9 +22,6 @@
 }
 
 /* ── Avatar ──────────────────────────────────── */
-.home__avatar {
-  cursor: none;
-}
 
 .home__avatar-ring {
   width: 250px;

@@ -4,7 +4,6 @@ import { AnimatePresence } from 'framer-motion';
 
 import { ThemeProvider } from './components/ThemeContext.jsx';
 import ParticleBackground from './components/ParticleBackground.jsx';
-import CursorEffect from './components/CursorEffect.jsx';
 import LoadingScreen from './components/LoadingScreen.jsx';
 import TopNav from './components/TopNav.jsx';
 import ScrollBar from './components/ScrollBar.jsx';
@@ -26,7 +25,6 @@ export default function App() {
     <ThemeProvider>
       <div className="app">
         <ParticleBackground />
-        <CursorEffect />
 
         <AnimatePresence>
           {loading && <LoadingScreen onDone={() => setLoading(false)} />}
