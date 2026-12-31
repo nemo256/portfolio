@@ -49,7 +49,7 @@ function FirstName() {
   const [trigger, setTrigger] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setTrigger(true), 520);
+    const t = setTimeout(() => setTrigger(true), 280);
     return () => clearTimeout(t);
   }, []);
 
@@ -72,8 +72,9 @@ function FirstName() {
         as="span"
         className="hero__first-text"
         trigger={trigger}
+        initialScramble
         speed={0.04}
-        duration={0.85}
+        duration={0.8}
         characterSet="ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*"
         onScrambleComplete={() => setTrigger(false)}
       >
@@ -87,7 +88,7 @@ function LastName() {
   const [trigger, setTrigger] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setTrigger(true), 820);
+    const t = setTimeout(() => setTrigger(true), 380);
     return () => clearTimeout(t);
   }, []);
 
@@ -96,8 +97,9 @@ function LastName() {
       as="span"
       className="hero__last-text"
       trigger={trigger}
+      initialScramble
       speed={0.04}
-      duration={0.85}
+      duration={0.95}
       characterSet="ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*"
       onScrambleComplete={() => setTrigger(false)}
     >
@@ -212,7 +214,7 @@ export default function HeroSection() {
 
         {/* Main title */}
         <motion.h1 className="hero__title" variants={item}>
-          HI, MY NAME IS<br />
+          HI, MY NAME IS <br />
           <span className="hero__title-name">
             <FirstName /> <LastName />
           </span>

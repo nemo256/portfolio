@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: 'PROJECTS',     href: '#projects' },
   { label: 'EXPERIENCE',   href: '#experience' },
   { label: 'SKILLS',       href: '#skills' },
+  { label: 'CONTACT',      href: '#contact' },
 ];
 
 function DocIcon({ size = 20 }) {
@@ -323,6 +324,7 @@ export default function TopNav() {
       projects:    'PROJECTS',
       experience:  'EXPERIENCE',
       skills:      'SKILLS',
+      contact:     'CONTACT',
     };
 
     const observers = [];
@@ -342,7 +344,17 @@ export default function TopNav() {
       observers.push(obs);
     });
 
-    return () => observers.forEach(o => o.disconnect());
+    const onScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveTab('CONTACT');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      observers.forEach(o => o.disconnect());
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
   useEffect(() => {
     const c = () => setIsMobile(window.innerWidth <= 720);
