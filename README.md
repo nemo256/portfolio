@@ -2,7 +2,7 @@
 
 Personal portfolio of **Raven Vincent M. Gutierrez** — BS Information Technology student, TESDA NC II Computer Systems Servicing holder, and mobile/web developer from Quezon City, Philippines.
 
-**Live Site:** [https://graven1101-ship-it.github.io/nemo-portfolio/](https://graven1101-ship-it.github.io/nemo-portfolio/)
+**Live Site:** [https://graven1101-ship-it.github.io/n/](https://graven1101-ship-it.github.io/n/)
 
 ## Features & Sections
 
@@ -43,8 +43,8 @@ Personal portfolio of **Raven Vincent M. Gutierrez** — BS Information Technolo
 ## Local Development
 
 ```bash
-git clone https://github.com/graven1101-ship-it/nemo-portfolio.git
-cd nemo-portfolio
+git clone https://github.com/graven1101-ship-it/n.git
+cd n
 npm install
 npm run dev
 ```
