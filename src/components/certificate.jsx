@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Award, BadgeCheck, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ArrowUpRight, Award, BadgeCheck, BookOpen, X } from 'lucide-react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import tesdaNc2 from '../assets/certificates/tesda/nc ii_merged_page-0001.jpg';
 import azureAi from '../assets/certificates/tesda/ai-Microsoft.jpg';
@@ -12,7 +13,7 @@ const CERTIFICATES = [
     title: 'National Certificate II',
     subject: 'Computer Systems Servicing',
     issuer: 'TESDA',
-    date: 'Issued Dec 2025',
+    date: 'Issued Dec 16, 2025',
     image: tesdaNc2,
     featured: true,
   },
@@ -20,21 +21,21 @@ const CERTIFICATES = [
     title: 'Azure AI Fundamentals',
     subject: 'Microsoft Artificial Intelligence Course',
     issuer: 'TESDA Online Program',
-    date: 'Nov 2026',
+    date: 'Nov 3, 2026',
     image: azureAi,
   },
   {
-    title: 'AI Fundamentals',
-    subject: 'Fundamentals of Artificial Intelligence',
+    title: 'Fundamentals of Artificial Intelligence',
+    subject: 'Artificial Intelligence Course',
     issuer: 'TESDA Online Program',
-    date: 'Oct 2026',
+    date: 'Oct 19, 2026',
     image: aiFundamentals,
   },
   {
     title: 'Marketing ME Live',
     subject: 'Career Seminar',
     issuer: 'Bestlink College of the Philippines',
-    date: 'Oct 2026',
+    date: 'Oct 7, 2026',
     image: marketingSeminar,
   },
 ];
@@ -46,8 +47,8 @@ function CertificateCard({ certificate, index, onSelect }) {
     <motion.article
       className={`certificate-card${certificate.featured ? ' certificate-card--featured' : ''}`}
       variants={{
-        hidden: { opacity: 0, y: 28 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.55, delay: index * 0.07, ease } },
+        hidden: { opacity: 0, y: 26 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.55, delay: index * 0.06, ease } },
       }}
     >
       <button
@@ -58,14 +59,14 @@ function CertificateCard({ certificate, index, onSelect }) {
       >
         <img src={certificate.image} alt={`${certificate.title} certificate`} />
         <span className="certificate-card__view">
-          View certificate <ArrowUpRight size={15} aria-hidden="true" />
+          View certificate <ArrowUpRight size={14} aria-hidden="true" />
         </span>
       </button>
 
       <div className="certificate-card__details">
         <div className="certificate-card__topline">
           <span className="certificate-card__issuer">
-            <BadgeCheck size={15} strokeWidth={2.5} aria-hidden="true" />
+            <BadgeCheck size={15} strokeWidth={2.2} aria-hidden="true" />
             {certificate.issuer}
           </span>
           <span className="certificate-card__date">{certificate.date}</span>
@@ -120,13 +121,13 @@ export default function CertificateSection() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section className="certificates" aria-labelledby="certificates-heading">
+    <div className="certificates" aria-labelledby="certificates-heading">
       <motion.div
         ref={ref}
         className="certificates__inner"
         initial="hidden"
         animate={inView ? 'show' : 'hidden'}
-        variants={{ show: { transition: { staggerChildren: 0.1 } } }}
+        variants={{ show: { transition: { staggerChildren: 0.08 } } }}
       >
         <motion.div
           className="certificates__intro"
@@ -137,9 +138,14 @@ export default function CertificateSection() {
         >
           <div>
             <span className="certificates__eyebrow">LEARNING &amp; CREDENTIALS</span>
-            <h2 id="certificates-heading">CERTI<span>FICATES.</span></h2>
+            <h2 id="certificates-heading">
+              CERTIFICATES<span className="certificates__dot">.</span>
+            </h2>
           </div>
-          <p>A growing collection of nationally recognized certifications, professional training, and career development milestones.</p>
+          <p>
+            A growing collection of nationally recognized TESDA certifications, AI coursework,
+            and career development seminars aligned with my resume.
+          </p>
         </motion.div>
 
         <div className="certificates__grid">
@@ -153,19 +159,40 @@ export default function CertificateSection() {
           ))}
         </div>
 
+        <motion.div
+          className="certificates__additional"
+          variants={{
+            hidden: { opacity: 0, y: 16 },
+            show: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.25, ease } },
+          }}
+        >
+          <div className="certificates__additional-icon" aria-hidden="true">
+            <BookOpen size={18} />
+          </div>
+          <div className="certificates__additional-copy">
+            <span className="certificates__additional-tag">OTHER — ACADEMIC SEMINAR</span>
+            <h3>Research Seminar (2025)</h3>
+          </div>
+          <span className="certificates__additional-pill">LISTED ON RESUME</span>
+        </motion.div>
+
         <motion.p
           className="certificates__note"
-          variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { delay: 0.35 } } }}
+          variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { delay: 0.32 } } }}
         >
-          <Award size={15} aria-hidden="true" /> Select a credential to view the original certificate.
+          <Award size={15} aria-hidden="true" /> Select any credential card above to view the original certificate.
         </motion.p>
       </motion.div>
 
-      <AnimatePresence>
-        {selectedCertificate && (
-          <CertificateDialog certificate={selectedCertificate} onClose={() => setSelectedCertificate(null)} />
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedCertificate && (
+              <CertificateDialog certificate={selectedCertificate} onClose={() => setSelectedCertificate(null)} />
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
-    </section>
+    </div>
   );
 }

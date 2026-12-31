@@ -43,7 +43,7 @@ export default function App() {
               <section id="projects"><ProjectsSection /></section>
               <section id="experience"><ExperienceSection /></section>
               <section id="skills"><SkillsSection /></section>
-              <GetInTouch />
+              <section id="contact"><GetInTouch /></section>
               <Footer />
             </main>
           </>

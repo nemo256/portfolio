@@ -5,8 +5,11 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="footer">
-      <span className="footer__copy">© {year} Lamine Neggazi</span>
-      <span className="footer__arch">I USE ARCH BTW</span>
+      <span className="footer__copy">© {year} Raven Vincent M. Gutierrez</span>
+      <span className="footer__status">
+        <span className="footer__dot" aria-hidden="true" />
+        QUEZON CITY, PH · BSIT
+      </span>
     </footer>
   );
 }

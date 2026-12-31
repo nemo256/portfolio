@@ -1,22 +1,8 @@
-/* ExperienceSection.css
-   The rail line and dot column must be pixel-perfectly aligned.
-   
-   Layout inside .tl__body:
-   ┌──────────────────────────────────────────────┐
-   │  [dot-col: DOT_COL_W px]  [card content]     │
-   │       │                                       │
-   │   ← DOT_COL_W/2 →                           │
-   │       │  ← rail / live-line centred here      │
-   └──────────────────────────────────────────────┘
-   
-   DOT_COL_W = 36px  →  rail left = 18px from .tl__body left edge
-   (before the body's own padding-left which is 0)
-*/
+/* ExperienceSection.css */
 
-/* ── Section wrapper ── */
 .tl-section {
   padding: var(--section-py) var(--section-px);
-  border-top: 1px solid var(--gray-800);
+  border-top: 1px solid var(--border);
   position: relative;
   z-index: 10;
   display: flex;
@@ -27,62 +13,63 @@
 .tl__header {
   width: 100%;
   max-width: 860px;
-  margin-bottom: 88px;
+  margin-bottom: 64px;
   text-align: center;
+}
+
+.tl__eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .tl__heading {
   font-family: var(--font-display);
-  font-size: clamp(54px, 10vw, 130px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 6px;
-  color: var(--gray-800);
+  font-size: clamp(42px, 6.8vw, 84px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -2.8px;
+  color: var(--gray-400);
   text-transform: uppercase;
 }
 .tl__heading-accent { color: var(--text); }
+.tl__dot-accent { color: var(--accent); }
 
 /* ── Body ── */
 .tl__body {
   width: 100%;
-  max-width: 800px;
-  position: relative;   /* anchor for absolutely-placed rails */
-  /* items use grid: [dot col | card], the grid is declared on .tl__item */
+  max-width: 840px;
+  position: relative;
 }
 
-/* ═══════════════════════════════════════
-   RAIL & LIVE LINE
-   Both are absolute children of .tl__body.
-   left = 18px  (= DOT_COL_W/2 = 36/2)
-   The dot is centred in its 36px column, so its centre is also at 18px.
-   ═══════════════════════════════════════ */
 .tl__rail,
 .tl__live-line {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 18px;                 /* centre of the 36px dot column */
+  left: 18px;
   width: 2px;
   transform: translateX(-50%);
   border-radius: 2px;
   pointer-events: none;
   z-index: 0;
 }
-
 .tl__rail {
-  background: var(--gray-800);
+  background: var(--border-strong);
 }
-
 .tl__live-line {
   background: linear-gradient(
     to bottom,
-    var(--text) 0%,
-    rgba(128,128,128,0.7) 50%,
-    rgba(128,128,128,0.0) 100%
+    var(--accent) 0%,
+    rgba(var(--accent-secondary-rgb), 0.65) 75%,
+    transparent 100%
   );
-  box-shadow:
-    0 0 16px rgba(128,128,128,0.55),
-    0 0 4px  rgba(128,128,128,0.95);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.5);
   z-index: 1;
   will-change: transform;
   transform-origin: top center;
@@ -92,151 +79,148 @@
 .tl__item {
   position: relative;
   display: grid;
-  /* column 1 = dot column (36px), column 2 = card */
   grid-template-columns: 36px 1fr;
-  gap: 0 28px;
-  padding-bottom: 64px;
-  z-index: 2;               /* above the rail */
+  gap: 0 24px;
+  padding-bottom: 24px;
+  z-index: 2;
 }
 .tl__item:last-child { padding-bottom: 0; }
 
-/* ── Dot column ──
-   The dot must sit horizontally centred in its 36px column.
-   Vertically it aligns to the top of the meta row (badge + date). */
 .tl__dot-col {
   display: flex;
-  justify-content: center;  /* horizontal centre in the 36px column */
-  padding-top: 7px;         /* nudge to align with badge centre */
+  justify-content: center;
+  padding-top: 28px;
 }
 
 .tl__dot {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   flex-shrink: 0;
   position: relative;
   z-index: 3;
 }
-.tl__dot--work {
-  background: var(--text);
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(128,128,128,0.45);
+.tl__dot--work,
+.tl__dot--project {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(var(--accent-rgb), 0.35), 0 0 14px rgba(var(--accent-rgb), 0.5);
 }
 .tl__dot--cert {
-  background: var(--gray-200);
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(189,189,189,0.35);
+  background: var(--accent-secondary);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(var(--accent-secondary-rgb), 0.35);
 }
 .tl__dot--edu {
-  background: var(--gray-500);
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(97,97,97,0.3);
+  background: var(--gray-200);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(155, 170, 184, 0.3);
 }
 
-/* ── Card ── */
+/* ── Card Surface ── */
 .tl__card {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  padding-top: 2px;
+  gap: 10px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+[data-theme="light"] .tl__card {
+  box-shadow: 0 8px 24px rgba(17, 26, 35, 0.05);
+}
+.tl__card:hover {
+  border-color: rgba(var(--accent-rgb), 0.4);
+  transform: translateX(3px);
 }
 
 .tl__card-meta {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-/* BADGE — large, strong, bold pill */
 .tl__badge {
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  padding: 7px 18px;
-  border-radius: 100px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  padding: 5px 12px;
+  border-radius: 999px;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.tl__badge--work {
-  background: rgba(128,128,128,0.12);
-  color: var(--text);
-  border: 2px solid rgba(128,128,128,0.45);
+.tl__badge--work,
+.tl__badge--project {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
 }
 .tl__badge--cert {
-  background: rgba(189,189,189,0.1);
-  color: var(--gray-100);
-  border: 2px solid rgba(189,189,189,0.35);
+  background: rgba(var(--accent-secondary-rgb), 0.12);
+  color: var(--accent-secondary);
+  border: 1px solid rgba(var(--accent-secondary-rgb), 0.32);
 }
 .tl__badge--edu {
-  background: rgba(117,117,117,0.1);
-  color: var(--gray-300);
-  border: 2px solid rgba(117,117,117,0.3);
+  background: rgba(155, 170, 184, 0.12);
+  color: var(--gray-200);
+  border: 1px solid var(--border-strong);
 }
 
-/* Period */
 .tl__period {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.6vw, 30px);
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: var(--gray-500);
-  line-height: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--gray-400);
 }
 
-/* Role — dominant */
 .tl__role {
   font-family: var(--font-display);
-  font-size: clamp(22px, 3.2vw, 40px);
-  font-weight: 900;
-  letter-spacing: 2px;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
   color: var(--text);
-  line-height: 1.1;
-  text-transform: uppercase;
+  line-height: 1.18;
 }
 
-/* Org */
 .tl__org {
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3.5px;
-  color: var(--gray-600);
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  color: var(--accent);
 }
 
-/* Desc */
 .tl__desc {
-  font-family: var(--font-mono);
-  font-size: clamp(11px, 1.2vw, 13px);
-  font-weight: 700;
-  color: var(--gray-600);
-  line-height: 1.9;
-  max-width: 560px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--gray-300);
+  line-height: 1.7;
+  max-width: 64ch;
 }
 
 /* ══ Tablet ══ */
 @media (max-width: 900px) {
-  .tl__heading { letter-spacing: 3px; }
-  .tl__body { max-width: 680px; }
-  /* DOT_COL_W = 30px → rail left = 15px */
   .tl__rail, .tl__live-line { left: 15px; }
-  .tl__item { grid-template-columns: 30px 1fr; }
-  .tl__dot { width: 12px; height: 12px; }
+  .tl__item { grid-template-columns: 30px 1fr; gap: 0 18px; }
+  .tl__dot { width: 11px; height: 11px; }
 }
 
 /* ══ Mobile ══ */
 @media (max-width: 640px) {
-  .tl-section { padding: 64px 20px; }
-  .tl__header { margin-bottom: 52px; }
-  .tl__heading { font-size: clamp(44px, 13vw, 72px); letter-spacing: 1px; }
-  /* DOT_COL_W = 24px → rail left = 12px */
+  .tl-section { padding: 68px 20px; }
+  .tl__header { margin-bottom: 40px; }
+  .tl__heading { letter-spacing: -1.8px; }
   .tl__rail, .tl__live-line { left: 12px; }
-  .tl__item { grid-template-columns: 24px 1fr; gap: 0 18px; padding-bottom: 44px; }
+  .tl__item { grid-template-columns: 24px 1fr; gap: 0 14px; padding-bottom: 18px; }
   .tl__dot { width: 10px; height: 10px; }
-  .tl__dot-col { padding-top: 8px; }
-  .tl__role { font-size: clamp(18px, 5.5vw, 26px); }
-  .tl__period { font-size: clamp(15px, 4.5vw, 22px); }
-  .tl__badge { font-size: 9px; padding: 5px 12px; letter-spacing: 2px; }
+  .tl__dot-col { padding-top: 22px; }
+  .tl__card { padding: 18px 20px; border-radius: 15px; }
+  .tl__desc { font-size: 13.5px; }
 }
 
-/* Light mode: decorative heading gray needs to be visible */
 [data-theme="light"] .tl__heading { color: var(--gray-400); }

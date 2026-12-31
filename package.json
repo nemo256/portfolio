@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node ./node_modules/vite/bin/vite.js",
-    "build": "vite build && rm -rf docs && mv dist docs && cp CNAME docs/CNAME || true",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

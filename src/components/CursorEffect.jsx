@@ -79,9 +79,9 @@ export default function CursorEffect() {
         const w = widthAt(t);
         // alpha: strong in the body, fades at the tail
         const alpha = dark
-          ? (0.12 + (1 - t) * 0.38)
-          : (0.10 + (1 - t) * 0.45);
-        const rgb = dark ? '255,255,255' : '0,0,0';
+          ? (0.14 + (1 - t) * 0.34)
+          : (0.10 + (1 - t) * 0.36);
+        const rgb = dark ? '168,255,90' : '61,153,24';
         ctx.beginPath();
         ctx.moveTo(p0.x + nx * w, p0.y + ny * w);
         ctx.lineTo(p1.x + nx * w, p1.y + ny * w);
@@ -95,11 +95,11 @@ export default function CursorEffect() {
 
     // Draw cursor dot — large solid circle
     function drawCursor(x, y, dark) {
-      const r = 10;
+      const r = 8;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = dark ? '#ffffff' : '#000000';
-      ctx.shadowColor = dark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.35)';
+      ctx.fillStyle = dark ? '#a8ff5a' : '#3d9918';
+      ctx.shadowColor = dark ? 'rgba(168,255,90,0.6)' : 'rgba(61,153,24,0.38)';
       ctx.shadowBlur  = 12;
       ctx.fill();
       ctx.shadowBlur  = 0;

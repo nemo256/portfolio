@@ -6,12 +6,12 @@ import { useTheme } from './ThemeContext.jsx';
 import './TopNav.css';
 
 const NAV_LINKS = [
-  { label: 'HOME',       href: '#home' },
-  { label: 'ABOUT',      href: '#about' },
-  { label: 'CERTIFICATE', href: '#certificate' },
-  { label: 'PROJECTS',   href: '#projects' },
-  { label: 'EXPERIENCE', href: '#experience' },
-  { label: 'SKILLS',     href: '#skills' },
+  { label: 'HOME',         href: '#home' },
+  { label: 'ABOUT',        href: '#about' },
+  { label: 'CERTIFICATES', href: '#certificate' },
+  { label: 'PROJECTS',     href: '#projects' },
+  { label: 'EXPERIENCE',   href: '#experience' },
+  { label: 'SKILLS',       href: '#skills' },
 ];
 
 function DocIcon({ size = 20 }) {
@@ -261,7 +261,7 @@ function ThemeToggle({ drawer = false }) {
 
 /* ── Resume: icon only, label on hover ── */
 function ResumeButton({ isMobile }) {
-  const URL = '/cv.pdf';
+  const URL = `${import.meta.env.BASE_URL}cv.pdf`;
   if (isMobile) {
     return (
       <a href={URL} target="_blank" rel="noreferrer"
@@ -317,12 +317,12 @@ export default function TopNav() {
   // Track which section is in view and update the active tab
   useEffect(() => {
     const sectionMap = {
-      home:       'HOME',
-      about:      'ABOUT',
-      certificate: 'CERTIFICATE',
-      projects:   'PROJECTS',
-      experience: 'EXPERIENCE',
-      skills:     'SKILLS',
+      home:        'HOME',
+      about:       'ABOUT',
+      certificate: 'CERTIFICATES',
+      projects:    'PROJECTS',
+      experience:  'EXPERIENCE',
+      skills:      'SKILLS',
     };
 
     const observers = [];

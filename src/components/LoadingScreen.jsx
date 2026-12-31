@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './LoadingScreen.css';
 
-/* Diamond star dots — same as hero */
+/* Diamond star dots — synced with hero accent */
 const LOADER_STARS = [
   { top: '-18px', left: '5%',  size: 7,  delay: 0,    dur: 2.8 },
   { top: '-10px', left: '25%', size: 4,  delay: 0.6,  dur: 2.3 },
@@ -21,14 +21,14 @@ export default function LoadingScreen({ onDone }) {
 
   useEffect(() => {
     const intervals = [
-      setTimeout(() => setProgress(25),  150),
-      setTimeout(() => setProgress(55),  600),
-      setTimeout(() => setProgress(80),  1100),
-      setTimeout(() => setProgress(100), 1700),
+      setTimeout(() => setProgress(28),  120),
+      setTimeout(() => setProgress(56),  450),
+      setTimeout(() => setProgress(84),  850),
+      setTimeout(() => setProgress(100), 1300),
       setTimeout(() => {
         setVisible(false);
-        setTimeout(onDone, 650);
-      }, 2600),
+        setTimeout(onDone, 500);
+      }, 1850),
     ];
     return () => intervals.forEach(clearTimeout);
   }, [onDone]);
@@ -40,27 +40,25 @@ export default function LoadingScreen({ onDone }) {
           className="loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -24 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="loader__bar-track">
             <motion.div
               className="loader__bar-fill"
               initial={{ width: '0%' }}
               animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
             />
           </div>
 
           <div className="loader__center">
             <div className="loader__name-wrap">
-              {/* RAVEN with shimmer + stars */}
               <motion.span
                 className="loader__name-first-wrap"
-                initial={{ opacity: 0, y: 40, skewY: 5 }}
+                initial={{ opacity: 0, y: 36, skewY: 4 }}
                 animate={{ opacity: 1, y: 0, skewY: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.06 }}
               >
-                {/* Diamond stars */}
                 {LOADER_STARS.map((s, i) => (
                   <span
                     key={i}
@@ -84,9 +82,9 @@ export default function LoadingScreen({ onDone }) {
 
               <motion.span
                 className="loader__name-last"
-                initial={{ opacity: 0, y: 40, skewY: 5 }}
+                initial={{ opacity: 0, y: 36, skewY: 4 }}
                 animate={{ opacity: 1, y: 0, skewY: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.22 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
               >
                 GUTIERREZ
               </motion.span>
@@ -94,11 +92,11 @@ export default function LoadingScreen({ onDone }) {
 
             <motion.div
               className="loader__role"
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.65 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
             >
-              WEB DEVELOPER
+              IT &amp; SOFTWARE DEVELOPER
             </motion.div>
           </div>
 

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1620" />
+      <stop offset="100%" stop-color="#0b1017" />
+    </linearGradient>
+    <radialGradient id="gLime" cx="76%" cy="28%" r="45%">
+      <stop offset="0%" stop-color="#a8ff5a" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#a8ff5a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gBlue" cx="22%" cy="76%" r="40%">
+      <stop offset="0%" stop-color="#7ac6ff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#7ac6ff" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid2" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#e6edf3" stroke-opacity="0.03" stroke-width="1" />
+    </pattern>
+    <filter id="sh2" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+    <linearGradient id="cardVisa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#223244" />
+      <stop offset="100%" stop-color="#132219" />
+    </linearGradient>
+    <linearGradient id="cardMc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#35202d" />
+      <stop offset="100%" stop-color="#1b1826" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg2)" />
+  <rect width="1600" height="900" fill="url(#grid2)" />
+  <rect width="1600" height="900" fill="url(#gLime)" />
+  <rect width="1600" height="900" fill="url(#gBlue)" />
+
+  <!-- Phone 1: Savings Goals -->
+  <g transform="translate(132, 86)" filter="url(#sh2)">
+    <rect width="376" height="728" rx="48" fill="#151f2b" stroke="#3f4c59" stroke-width="2" />
+    <rect x="14" y="14" width="348" height="700" rx="38" fill="#0d141d" />
+    <rect x="134" y="28" width="108" height="24" rx="12" fill="#070a0f" />
+
+    <text x="38" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#7ac6ff">GOALS.TSX</text>
+    <text x="38" y="128" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="27" font-weight="800" fill="#f5f8fb">Savings Goals</text>
+
+    <!-- Goal 1: Emergency Fund -->
+    <g transform="translate(34, 158)">
+      <rect width="308" height="142" rx="22" fill="#111923" stroke="#2b3540" />
+      <text x="22" y="34" font-family="'DM Mono', ui-monospace, monospace" font-size="10" letter-spacing="1.4" fill="#9baab8">PRIORITY · 01</text>
+      <text x="286" y="36" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#a8ff5a">35%</text>
+      <text x="22" y="68" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="#f5f8fb">Emergency Fund</text>
+      <text x="22" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#9baab8">Saved 3,500 / 10,000</text>
+      <rect x="22" y="112" width="264" height="10" rx="5" fill="#1c252f" />
+      <rect x="22" y="112" width="92" height="10" rx="5" fill="#a8ff5a" />
+    </g>
+
+    <!-- Goal 2: Vacation to Bali -->
+    <g transform="translate(34, 316)">
+      <rect width="308" height="142" rx="22" fill="#111923" stroke="#2b3540" />
+      <text x="22" y="34" font-family="'DM Mono', ui-monospace, monospace" font-size="10" letter-spacing="1.4" fill="#9baab8">TRAVEL · 02</text>
+      <text x="286" y="36" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#7ac6ff">24%</text>
+      <text x="22" y="68" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="#f5f8fb">Vacation to Bali</text>
+      <text x="22" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#9baab8">Saved 1,200 / 5,000</text>
+      <rect x="22" y="112" width="264" height="10" rx="5" fill="#1c252f" />
+      <rect x="22" y="112" width="64" height="10" rx="5" fill="#7ac6ff" />
+    </g>
+
+    <!-- Goal 3: New Laptop -->
+    <g transform="translate(34, 474)">
+      <rect width="308" height="142" rx="22" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.32" />
+      <text x="22" y="34" font-family="'DM Mono', ui-monospace, monospace" font-size="10" letter-spacing="1.4" fill="#a8ff5a">UPGRADE · 03</text>
+      <text x="286" y="36" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#a8ff5a">50%</text>
+      <text x="22" y="68" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="#f5f8fb">New Laptop</text>
+      <text x="22" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#9baab8">Saved 750 / 1,500</text>
+      <rect x="22" y="112" width="264" height="10" rx="5" fill="#1c252f" />
+      <rect x="22" y="112" width="132" height="10" rx="5" fill="#a8ff5a" />
+    </g>
+
+    <!-- Add button -->
+    <rect x="34" y="638" width="308" height="46" rx="23" fill="#a8ff5a" />
+    <text x="188" y="666" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#0b1017">+ ADD NEW GOAL</text>
+  </g>
+
+  <!-- Phone 2: Card Management -->
+  <g transform="translate(566, 86)" filter="url(#sh2)">
+    <rect width="376" height="728" rx="48" fill="#151f2b" stroke="#3f4c59" stroke-width="2" />
+    <rect x="14" y="14" width="348" height="700" rx="38" fill="#0d141d" />
+    <rect x="134" y="28" width="108" height="24" rx="12" fill="#070a0f" />
+
+    <text x="38" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#a8ff5a">CARDS.TSX</text>
+    <text x="38" y="128" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="27" font-weight="800" fill="#f5f8fb">Manage Cards</text>
+
+    <!-- Visa Card -->
+    <g transform="translate(34, 156)">
+      <rect width="308" height="152" rx="22" fill="url(#cardVisa)" stroke="#a8ff5a" stroke-opacity="0.45" />
+      <text x="24" y="34" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#a8ff5a">PRIMARY CARD</text>
+      <text x="284" y="36" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16" font-weight="800" fill="#f5f8fb">VISA</text>
+      <text x="24" y="84" font-family="'DM Mono', ui-monospace, monospace" font-size="21" letter-spacing="2.4" fill="#f5f8fb">•••• •••• 4242</text>
+      <text x="24" y="126" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">EXP 12/26</text>
+      <text x="284" y="126" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#a8ff5a">25,000 / 50,000</text>
+    </g>
+
+    <!-- Mastercard -->
+    <g transform="translate(34, 322)">
+      <rect width="308" height="126" rx="22" fill="url(#cardMc)" stroke="#7ac6ff" stroke-opacity="0.32" />
+      <text x="24" y="32" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#ff9e9e">SAVINGS CARD</text>
+      <text x="284" y="34" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" fill="#f5f8fb">MASTERCARD</text>
+      <text x="24" y="74" font-family="'DM Mono', ui-monospace, monospace" font-size="18" letter-spacing="2" fill="#e6edf3">•••• •••• 5555</text>
+      <text x="24" y="106" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">EXP 08/27</text>
+      <text x="284" y="106" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#e6edf3">45,000 / 50,000</text>
+    </g>
+
+    <!-- Card controls -->
+    <rect x="34" y="468" width="308" height="168" rx="20" fill="#111923" stroke="#2b3540" />
+    <text x="56" y="498" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#9baab8">CARD CONTROLS</text>
+    <text x="56" y="534" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Contactless payment</text>
+    <rect x="274" y="520" width="44" height="22" rx="11" fill="#a8ff5a" />
+    <circle cx="307" cy="531" r="8" fill="#0b1017" />
+    <text x="56" y="572" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Online shopping</text>
+    <rect x="274" y="558" width="44" height="22" rx="11" fill="#a8ff5a" />
+    <circle cx="307" cy="569" r="8" fill="#0b1017" />
+    <text x="56" y="610" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#9baab8">International spend</text>
+    <rect x="274" y="596" width="44" height="22" rx="11" fill="#2b3540" />
+    <circle cx="285" cy="607" r="8" fill="#9baab8" />
+
+    <rect x="136" y="672" width="104" height="5" rx="2.5" fill="#3f4c59" />
+  </g>
+
+  <!-- Right editorial column -->
+  <g transform="translate(1038, 224)">
+    <rect width="212" height="32" rx="16" fill="#111923" stroke="#7ac6ff" stroke-opacity="0.35" />
+    <text x="106" y="21" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.6" fill="#7ac6ff">SCREEN SHOWCASE 02</text>
+    <text x="0" y="96" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.6" fill="#f5f8fb">Goals &amp;</text>
+    <text x="0" y="154" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.6" fill="#a8ff5a">Card Controls.</text>
+    <text x="0" y="214" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" fill="#9baab8">Track target progress across multiple</text>
+    <text x="0" y="244" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" fill="#9baab8">savings goals and toggle payment rules</text>
+    <text x="0" y="274" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" fill="#9baab8">per card with smooth animated UI.</text>
+
+    <g transform="translate(0, 336)">
+      <rect width="420" height="106" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="26" y="36" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#a8ff5a">TECH STACK</text>
+      <text x="26" y="68" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#f5f8fb">React Native 0.81 · Expo 54 · TypeScript</text>
+      <text x="26" y="92" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#768594">Reanimated 4 · Safe Area · Haptics</text>
+    </g>
+  </g>
+</svg>

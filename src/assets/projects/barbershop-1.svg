@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bbBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1620" />
+      <stop offset="100%" stop-color="#0b1017" />
+    </linearGradient>
+    <radialGradient id="bbGlow" cx="28%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#a8ff5a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#a8ff5a" stop-opacity="0" />
+    </radialGradient>
+    <filter id="bbSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#000000" flood-opacity="0.58" />
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bbBg)" />
+  <rect width="1600" height="900" fill="url(#bbGlow)" />
+
+  <g transform="translate(88, 66)" filter="url(#bbSh)">
+    <rect width="1424" height="768" rx="22" fill="#0f1722" stroke="#2b3540" stroke-width="1.5" />
+    <!-- Top Chrome -->
+    <path d="M 0 22 Q 0 0 22 0 L 1402 0 Q 1424 0 1424 22 L 1424 56 L 0 56 Z" fill="#151f2b" />
+    <circle cx="28" cy="28" r="6" fill="#ff5f57" />
+    <circle cx="50" cy="28" r="6" fill="#febc2e" />
+    <circle cx="72" cy="28" r="6" fill="#28c840" />
+    <text x="108" y="33" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="800" fill="#f5f8fb">Bong D&#39; Barbershop</text>
+    <text x="268" y="33" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#768594">· Appointment Management System</text>
+    <rect x="1156" y="14" width="242" height="28" rx="14" fill="#142919" stroke="#a8ff5a" stroke-opacity="0.45" />
+    <text x="1277" y="32" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#a8ff5a">TEAM LEADER PROGRAMMER</text>
+
+    <!-- Header Row -->
+    <g transform="translate(42, 92)">
+      <text x="0" y="18" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.6" fill="#a8ff5a">SCHOOL PROJECT · 2025</text>
+      <text x="0" y="54" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="800" fill="#f5f8fb">Daily Booking Schedule</text>
+
+      <!-- Date pill & New booking -->
+      <rect x="974" y="12" width="174" height="44" rx="12" fill="#151f2b" stroke="#2b3540" />
+      <text x="1061" y="39" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#e6edf3">TODAY · 14 BOOKED</text>
+      <rect x="1164" y="12" width="176" height="44" rx="12" fill="#a8ff5a" />
+      <text x="1252" y="39" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#0b1017">+ NEW BOOKING</text>
+    </g>
+
+    <!-- Main Calendar Timeline -->
+    <g transform="translate(42, 180)">
+      <rect width="920" height="542" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="26" y="34" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#9baab8">BARBER CHAIRS &amp; TIME SLOTS</text>
+
+      <!-- Column headers -->
+      <g font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#e6edf3">
+        <text x="130" y="72">Chair 01 · Senior</text>
+        <text x="404" y="72">Chair 02 · Stylist</text>
+        <text x="678" y="72">Chair 03 · Barber</text>
+      </g>
+      <line x1="24" y1="86" x2="896" y2="86" stroke="#1c252f" />
+
+      <!-- Time rows -->
+      <g font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#768594">
+        <text x="28" y="140">09:00</text>
+        <text x="28" y="232">10:00</text>
+        <text x="28" y="324">11:00</text>
+        <text x="28" y="416">13:00</text>
+        <text x="28" y="500">14:00</text>
+      </g>
+      <line x1="94" y1="136" x2="896" y2="136" stroke="#1c252f" stroke-dasharray="4 4" />
+      <line x1="94" y1="228" x2="896" y2="228" stroke="#1c252f" stroke-dasharray="4 4" />
+      <line x1="94" y1="320" x2="896" y2="320" stroke="#1c252f" stroke-dasharray="4 4" />
+      <line x1="94" y1="412" x2="896" y2="412" stroke="#1c252f" stroke-dasharray="4 4" />
+
+      <!-- Appointment Blocks -->
+      <!-- Chair 1 -->
+      <g transform="translate(114, 102)">
+        <rect width="240" height="72" rx="14" fill="#142919" stroke="#a8ff5a" stroke-opacity="0.55" />
+        <text x="16" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Taper Fade</text>
+        <text x="16" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#a8ff5a">IN CHAIR · 09:00</text>
+      </g>
+      <g transform="translate(114, 194)">
+        <rect width="240" height="72" rx="14" fill="#152334" stroke="#7ac6ff" stroke-opacity="0.45" />
+        <text x="16" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Classic Cut + Beard</text>
+        <text x="16" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#7ac6ff">CONFIRMED · 10:00</text>
+      </g>
+      <g transform="translate(114, 376)">
+        <rect width="240" height="72" rx="14" fill="#151f2b" stroke="#2b3540" />
+        <text x="16" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#e6edf3">Buzz Cut</text>
+        <text x="16" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">UPCOMING · 13:00</text>
+      </g>
+
+      <!-- Chair 2 -->
+      <g transform="translate(388, 194)">
+        <rect width="240" height="72" rx="14" fill="#152334" stroke="#7ac6ff" stroke-opacity="0.45" />
+        <text x="16" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Textured Crop</text>
+        <text x="16" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#7ac6ff">CONFIRMED · 10:00</text>
+      </g>
+      <g transform="translate(388, 286)">
+        <rect width="240" height="72" rx="14" fill="#151f2b" stroke="#2b3540" />
+        <text x="16" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#e6edf3">Beard Trim</text>
+        <text x="16" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#ffd93d">UPCOMING · 11:00</text>
+      </g>
+
+      <!-- Chair 3 -->
+      <g transform="translate(662, 102)">
+        <rect width="234" height="72" rx="14" fill="#142919" stroke="#a8ff5a" stroke-opacity="0.45" />
+        <text x="16" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Classic Cut</text>
+        <text x="16" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#a8ff5a">IN CHAIR · 09:00</text>
+      </g>
+      <g transform="translate(662, 286)">
+        <rect width="234" height="72" rx="14" fill="#152334" stroke="#7ac6ff" stroke-opacity="0.45" />
+        <text x="16" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Burst Fade</text>
+        <text x="16" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#7ac6ff">CONFIRMED · 11:00</text>
+      </g>
+      <g transform="translate(662, 464)">
+        <rect width="234" height="58" rx="14" fill="#151f2b" stroke="#2b3540" stroke-dasharray="5 4" />
+        <text x="117" y="34" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#768594">OPEN SLOT · 14:00</text>
+      </g>
+    </g>
+
+    <!-- Right Service Catalog & Stats -->
+    <g transform="translate(990, 180)">
+      <rect width="392" height="330" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="26" y="36" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#a8ff5a">SERVICE CATALOG</text>
+
+      <g transform="translate(24, 58)">
+        <rect width="344" height="72" rx="14" fill="#151f2b" stroke="#2b3540" />
+        <text x="18" y="31" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#f5f8fb">Classic Cut</text>
+        <text x="18" y="52" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">30 min · Wash &amp; Style</text>
+        <text x="326" y="42" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#a8ff5a">₱180</text>
+      </g>
+      <g transform="translate(24, 144)">
+        <rect width="344" height="72" rx="14" fill="#151f2b" stroke="#2b3540" />
+        <text x="18" y="31" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#f5f8fb">Taper Fade</text>
+        <text x="18" y="52" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">45 min · Precision Fade</text>
+        <text x="326" y="42" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#a8ff5a">₱250</text>
+      </g>
+      <g transform="translate(24, 230)">
+        <rect width="344" height="72" rx="14" fill="#151f2b" stroke="#2b3540" />
+        <text x="18" y="31" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#f5f8fb">Beard Trim</text>
+        <text x="18" y="52" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">20 min · Hot Towel</text>
+        <text x="326" y="42" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#7ac6ff">₱120</text>
+      </g>
+
+      <!-- Availability note -->
+      <rect x="0" y="352" width="392" height="190" rx="18" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.28" />
+      <text x="26" y="388" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#a8ff5a">PROJECT HIGHLIGHTS</text>
+      <text x="26" y="426" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16" font-weight="700" fill="#f5f8fb">Day-to-Day Bookings &amp; Queue</text>
+      <text x="26" y="454" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" fill="#9baab8">Built to handle daily customer scheduling,</text>
+      <text x="26" y="476" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" fill="#9baab8">barber assignment, and service tracking.</text>
+      <text x="26" y="514" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#768594">Contract available upon request</text>
+    </g>
+  </g>
+</svg>

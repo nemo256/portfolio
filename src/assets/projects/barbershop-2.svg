@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bb2Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1620" />
+      <stop offset="100%" stop-color="#0b1017" />
+    </linearGradient>
+    <radialGradient id="bb2Glow" cx="72%" cy="74%" r="45%">
+      <stop offset="0%" stop-color="#7ac6ff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#7ac6ff" stop-opacity="0" />
+    </radialGradient>
+    <filter id="bb2Sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#000000" flood-opacity="0.56" />
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bb2Bg)" />
+  <rect width="1600" height="900" fill="url(#bb2Glow)" />
+
+  <g transform="translate(88, 74)" filter="url(#bb2Sh)">
+    <rect width="1424" height="752" rx="22" fill="#0f1722" stroke="#2b3540" stroke-width="1.5" />
+    <path d="M 0 22 Q 0 0 22 0 L 1402 0 Q 1424 0 1424 22 L 1424 54 L 0 54 Z" fill="#151f2b" />
+    <text x="30" y="32" font-family="'DM Mono', ui-monospace, monospace" font-size="12" letter-spacing="1.4" fill="#a8ff5a">BONG D&#39; BARBERSHOP · QUEUE &amp; QUICK-BOOK</text>
+
+    <!-- Metrics Row -->
+    <g transform="translate(42, 86)">
+      <rect width="290" height="104" rx="16" fill="#111923" stroke="#2b3540" />
+      <text x="22" y="32" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#9baab8">TOTAL BOOKINGS</text>
+      <text x="22" y="76" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="38" font-weight="800" fill="#f5f8fb">28</text>
+      <text x="268" y="72" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#a8ff5a">TODAY</text>
+    </g>
+    <g transform="translate(354, 86)">
+      <rect width="290" height="104" rx="16" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.34" />
+      <text x="22" y="32" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#a8ff5a">IN CHAIR NOW</text>
+      <text x="22" y="76" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="38" font-weight="800" fill="#a8ff5a">3</text>
+      <text x="268" y="72" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">ACTIVE</text>
+    </g>
+    <g transform="translate(666, 86)">
+      <rect width="290" height="104" rx="16" fill="#111923" stroke="#2b3540" />
+      <text x="22" y="32" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#9baab8">WAITING QUEUE</text>
+      <text x="22" y="76" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="38" font-weight="800" fill="#7ac6ff">5</text>
+      <text x="268" y="72" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">~20M AVG</text>
+    </g>
+
+    <!-- Client Queue Table -->
+    <g transform="translate(42, 214)">
+      <rect width="914" height="494" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="26" y="38" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="18" font-weight="800" fill="#f5f8fb">Client Appointment Queue</text>
+      <g font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#768594">
+        <text x="26" y="78">QUEUE #</text><text x="148" y="78">CLIENT</text><text x="366" y="78">SERVICE</text><text x="580" y="78">BARBER</text><text x="748" y="78">STATUS</text>
+      </g>
+      <line x1="26" y1="92" x2="888" y2="92" stroke="#1c252f" />
+
+      <g font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14">
+        <text x="26" y="138" font-family="'DM Mono', ui-monospace, monospace" fill="#a8ff5a">#Q-101</text>
+        <text x="148" y="138" font-weight="600" fill="#f5f8fb">Walk-in Guest</text>
+        <text x="366" y="138" fill="#c7d2dc">Taper Fade</text>
+        <text x="580" y="138" fill="#9baab8">Chair 01</text>
+        <rect x="744" y="121" width="110" height="24" rx="12" fill="#142919" /><text x="799" y="137" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#a8ff5a">IN CHAIR</text>
+        <line x1="26" y1="168" x2="888" y2="168" stroke="#1c252f" />
+
+        <text x="26" y="214" font-family="'DM Mono', ui-monospace, monospace" fill="#7ac6ff">#Q-102</text>
+        <text x="148" y="214" font-weight="600" fill="#f5f8fb">Online Booking</text>
+        <text x="366" y="214" fill="#c7d2dc">Classic Cut</text>
+        <text x="580" y="214" fill="#9baab8">Chair 02</text>
+        <rect x="744" y="197" width="110" height="24" rx="12" fill="#172436" /><text x="799" y="213" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#7ac6ff">CONFIRMED</text>
+        <line x1="26" y1="244" x2="888" y2="244" stroke="#1c252f" />
+
+        <text x="26" y="290" font-family="'DM Mono', ui-monospace, monospace" fill="#ffd93d">#Q-103</text>
+        <text x="148" y="290" font-weight="600" fill="#f5f8fb">Repeat Client</text>
+        <text x="366" y="290" fill="#c7d2dc">Beard Trim</text>
+        <text x="580" y="290" fill="#9baab8">Chair 03</text>
+        <rect x="744" y="273" width="110" height="24" rx="12" fill="#2d2614" /><text x="799" y="289" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#ffd93d">UPCOMING</text>
+        <line x1="26" y1="320" x2="888" y2="320" stroke="#1c252f" />
+
+        <text x="26" y="366" font-family="'DM Mono', ui-monospace, monospace" fill="#7ac6ff">#Q-104</text>
+        <text x="148" y="366" font-weight="600" fill="#f5f8fb">Reserved Slot</text>
+        <text x="366" y="366" fill="#c7d2dc">Burst Fade</text>
+        <text x="580" y="366" fill="#9baab8">Chair 01</text>
+        <rect x="744" y="349" width="110" height="24" rx="12" fill="#172436" /><text x="799" y="365" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#7ac6ff">CONFIRMED</text>
+        <line x1="26" y1="396" x2="888" y2="396" stroke="#1c252f" />
+
+        <text x="26" y="442" font-family="'DM Mono', ui-monospace, monospace" fill="#9baab8">#Q-105</text>
+        <text x="148" y="442" font-weight="600" fill="#e6edf3">New Customer</text>
+        <text x="366" y="442" fill="#c7d2dc">Textured Crop</text>
+        <text x="580" y="442" fill="#9baab8">Chair 02</text>
+        <rect x="744" y="425" width="110" height="24" rx="12" fill="#1c252f" /><text x="799" y="441" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#c7d2dc">WAITING</text>
+      </g>
+    </g>
+
+    <!-- Quick-Book Modal Panel -->
+    <g transform="translate(988, 86)">
+      <rect width="394" height="622" rx="18" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.35" />
+      <text x="28" y="42" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#a8ff5a">QUICK-BOOK PANEL</text>
+      <text x="28" y="76" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f8fb">Reserve Appointment</text>
+
+      <text x="28" y="126" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#9baab8">CUSTOMER NAME</text>
+      <rect x="28" y="138" width="338" height="46" rx="12" fill="#0b1017" stroke="#2b3540" />
+      <text x="44" y="166" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" fill="#c7d2dc">Enter full name</text>
+
+      <text x="28" y="218" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#9baab8">SELECT SERVICE</text>
+      <rect x="28" y="230" width="338" height="46" rx="12" fill="#0b1017" stroke="#a8ff5a" stroke-opacity="0.4" />
+      <text x="44" y="258" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#f5f8fb">Taper Fade · ₱250</text>
+
+      <text x="28" y="310" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#9baab8">ASSIGN BARBER</text>
+      <rect x="28" y="322" width="338" height="46" rx="12" fill="#0b1017" stroke="#2b3540" />
+      <text x="44" y="350" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" fill="#e6edf3">Chair 01 · Senior Barber</text>
+
+      <text x="28" y="402" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#9baab8">PREFERRED TIME</text>
+      <g font-family="'DM Mono', ui-monospace, monospace" font-size="12">
+        <rect x="28" y="416" width="104" height="40" rx="10" fill="#151f2b" stroke="#2b3540" />
+        <text x="80" y="441" text-anchor="middle" fill="#9baab8">10:30</text>
+        <rect x="145" y="416" width="104" height="40" rx="10" fill="#142919" stroke="#a8ff5a" />
+        <text x="197" y="441" text-anchor="middle" font-weight="700" fill="#a8ff5a">11:30</text>
+        <rect x="262" y="416" width="104" height="40" rx="10" fill="#151f2b" stroke="#2b3540" />
+        <text x="314" y="441" text-anchor="middle" fill="#9baab8">14:00</text>
+      </g>
+
+      <rect x="28" y="514" width="338" height="52" rx="14" fill="#a8ff5a" />
+      <text x="197" y="546" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#0b1017">CONFIRM BOOKING</text>
+      <text x="197" y="592" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10.5" fill="#768594">PostgreSQL backed scheduling</text>
+    </g>
+  </g>
+</svg>

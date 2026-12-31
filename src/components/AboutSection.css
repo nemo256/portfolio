@@ -1,6 +1,6 @@
 .about {
   padding: var(--section-py) var(--section-px);
-  border-top: 1px solid var(--gray-800);
+  border-top: 1px solid var(--border);
   position: relative;
   z-index: 10;
   display: flex;
@@ -8,227 +8,309 @@
 }
 
 .about__inner {
-  max-width: 1100px;
+  max-width: 1120px;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 56px;
 }
 
-/* ── Top row ── */
 .about__top-row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 410px);
+  gap: 56px;
   align-items: center;
 }
 
-.about__left { display: flex; flex-direction: column; }
+.about__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about__eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 
 .about__heading {
   font-family: var(--font-display);
-  font-size: clamp(42px, 7vw, 96px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 3px;
-  color: var(--gray-700);
+  font-size: clamp(42px, 6.2vw, 76px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -2.5px;
+  color: var(--gray-400);
   text-transform: uppercase;
-  margin-bottom: 32px;
+  margin-bottom: 26px;
 }
 .about__heading-accent { color: var(--text); }
+.about__dot { color: var(--accent); }
 
 .about__body {
   font-family: var(--font-body);
-  font-size: clamp(15px, 1.6vw, 19px);
-  font-weight: 600;
-  color: var(--gray-400);
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  font-weight: 500;
+  color: var(--gray-200);
   line-height: 1.75;
-  max-width: 500px;
+  max-width: 540px;
+}
+.about__body--secondary {
+  margin-top: 16px;
+  color: var(--gray-300);
+  font-size: clamp(14px, 1.2vw, 16px);
 }
 
 /* ══════════════════════════════
-   STACKED CARD WRAPPER
-   The two back cards sit behind
-   the front tilt card.
+   STACKED 3D PROFILE CARD
    ══════════════════════════════ */
 .about__card-stack {
   position: relative;
   flex-shrink: 0;
-  /* size the stack — back cards extend 10px each side */
-  width: clamp(240px, 24vw, 360px);
-  /* extra bottom padding so stacked cards underneath are visible */
-  padding-bottom: 22px;
-  perspective: 900px;
+  width: 100%;
+  padding-bottom: 20px;
+  perspective: 960px;
 }
 
-/* Shared back-card style */
 .about__card-back {
   position: absolute;
-  left: 0; right: 0;
-  /* same aspect ratio as photo */
-  aspect-ratio: 3 / 4;
-  border-radius: 20px;
-  border: 2px solid rgba(255,255,255,0.08);
+  inset: 0;
+  bottom: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
-
-/* Back card 1 — just behind, slightly rotated */
 .about__card-back--1 {
   top: 8px;
-  transform: rotate(2.5deg) translateY(4px);
-  background: var(--gray-900);
-  border-color: rgba(255,255,255,0.07);
+  transform: rotate(2.5deg) translateY(6px);
+  opacity: 0.72;
   z-index: 1;
 }
-/* Back card 2 — furthest back, more rotation */
 .about__card-back--2 {
   top: 14px;
-  transform: rotate(-3.5deg) translateY(8px);
-  background: var(--gray-900);
-  border-color: rgba(255,255,255,0.05);
+  transform: rotate(-3deg) translateY(12px);
+  opacity: 0.42;
   z-index: 0;
-  opacity: 0.7;
 }
 
-/* Light mode back cards */
-[data-theme="light"] .about__card-back--1 {
-  background: var(--gray-900);
-  border-color: rgba(0,0,0,0.10);
-}
-[data-theme="light"] .about__card-back--2 {
-  background: var(--gray-900);
-  border-color: rgba(0,0,0,0.07);
-}
-
-/* ── Front tilt card ── */
 .about__tilt-card {
   position: relative;
   z-index: 2;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 20px;
+  padding: 26px;
+  border-radius: 22px;
   overflow: hidden;
-  cursor: none;
-  /* Dark mode shadow */
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb), 0.1), transparent 16rem),
+    var(--surface-strong);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   box-shadow:
-    0 2px 4px rgba(0,0,0,0.28),
-    0 8px 20px rgba(0,0,0,0.38),
-    0 20px 48px rgba(0,0,0,0.42);
-  border: 2px solid rgba(255,255,255,0.14);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    0 24px 60px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
-/* Light mode: subtle shadow + dark border */
 [data-theme="light"] .about__tilt-card {
-  border: 2px solid rgba(0,0,0,0.18);
   box-shadow:
-    0 2px 6px rgba(0,0,0,0.08),
-    0 6px 18px rgba(0,0,0,0.10),
-    0 14px 32px rgba(0,0,0,0.10);
+    0 18px 44px rgba(17, 26, 35, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* Photo — show full face on all screens */
-.about__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* centre vertically so face is fully visible */
-  object-position: center top;
-  display: block;
-  border-radius: 18px;
-  position: relative;
-  z-index: 1;
-  pointer-events: none;
+.about__pcard-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.about__pcard-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+  color: var(--gray-200);
+}
+.about__pcard-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18), 0 0 10px rgba(var(--accent-rgb), 0.7);
+}
+.about__pcard-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
 }
 
-/* Glare layer */
+.about__pcard-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.about__pcard-monogram {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+.about__pcard-monogram-accent { color: var(--accent); }
+
+.about__pcard-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--text);
+  line-height: 1.25;
+}
+.about__pcard-major {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--gray-300);
+  letter-spacing: 0.4px;
+}
+
+.about__pcard-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.about__pcard-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+.about__pcard-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.about__pcard-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+.about__pcard-value {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gray-100);
+  line-height: 1.35;
+}
+.about__pcard-link {
+  transition: color 0.2s ease;
+}
+.about__pcard-link:hover {
+  color: var(--accent);
+}
+
 .about__tilt-glare {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  border-radius: 18px;
+  border-radius: 22px;
   pointer-events: none;
   mix-blend-mode: screen;
 }
 
-/* Inner depth vignette */
-.about__tilt-shadow {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 18px;
-  pointer-events: none;
-  box-shadow: inset 0 -50px 70px rgba(0,0,0,0.38), inset 0 0 0 1px rgba(255,255,255,0.05);
-}
-
-/* ── Stats — centered ── */
+/* ── Stats Grid ── */
 .about__stats {
-  display: flex;
-  flex-direction: row;
-  gap: 96px;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .astat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.astat:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(var(--accent-rgb), 0.08);
 }
 
 .astat__number {
   font-family: var(--font-display);
-  font-size: clamp(58px, 8vw, 96px);
+  font-size: clamp(42px, 5vw, 60px);
+  font-weight: 800;
   line-height: 1;
-  color: var(--text);
-  letter-spacing: 2px;
+  color: var(--accent);
+  letter-spacing: -2px;
 }
 
 .astat__label {
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: var(--gray-600);
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--gray-300);
   text-transform: uppercase;
   text-align: center;
 }
 
 /* ── Tablet ── */
-@media (max-width: 900px) {
-  .about__top-row { grid-template-columns: 1fr; gap: 40px; }
-  .about__card-stack { order: -1; width: clamp(180px, 42vw, 280px); }
-  .about__stats { gap: 60px; }
-  .about__heading { letter-spacing: 2px; }
+@media (max-width: 920px) {
+  .about__top-row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about__card-stack {
+    max-width: 440px;
+    margin: 0 auto;
+  }
 }
 
 /* ── Mobile ── */
-@media (max-width: 480px) {
-  .about { padding: 64px 20px; }
-  .about__inner { gap: 44px; }
-  .about__top-row { gap: 28px; }
-
-  /* On mobile the stack goes full-width but we want the face to show fully.
-     Use a square-ish ratio so there's enough vertical space. */
-  .about__card-stack {
-    order: -1;
-    width: 75%;
-    margin: 0 auto;
-    /* square-ish: enough height to show full portrait */
-    padding-bottom: 18px;
-  }
-  .about__tilt-card {
-    aspect-ratio: 3 / 4;
-  }
-  /* Keep face centred and fully in frame on mobile */
-  .about__photo {
-    object-position: center 10%;
-  }
-
+@media (max-width: 560px) {
+  .about { padding: 68px 20px; }
+  .about__inner { gap: 38px; }
   .about__left { align-items: center; text-align: center; }
-  .about__heading { font-size: clamp(38px, 13vw, 70px); letter-spacing: 1px; margin-bottom: 20px; }
-  .about__body { font-size: 14px; max-width: 100%; }
-  .about__stats { gap: 28px; flex-wrap: wrap; }
-  .astat__number { font-size: clamp(48px, 12vw, 72px); }
+  .about__heading { font-size: clamp(36px, 11vw, 54px); letter-spacing: -1.8px; margin-bottom: 20px; }
+  .about__tilt-card { padding: 20px; }
+  .about__stats { grid-template-columns: 1fr; gap: 12px; }
+  .astat { padding: 22px 18px; }
 }
 
 [data-theme="light"] .about__heading { color: var(--gray-400); }

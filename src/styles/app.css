@@ -5,7 +5,7 @@
   width: 100%;
   min-height: 100dvh;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.015), transparent 28rem),
+    linear-gradient(180deg, rgba(var(--accent-rgb), 0.02), transparent 28rem),
     var(--bg);
   overflow-x: hidden;
 }
@@ -23,4 +23,5 @@
 .main-scroll > section {
   width: 100%;
   position: relative;
+  scroll-margin-top: 72px;
 }

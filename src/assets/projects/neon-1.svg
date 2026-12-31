@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="nBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1520" />
+      <stop offset="100%" stop-color="#0b1017" />
+    </linearGradient>
+    <radialGradient id="nGlow" cx="50%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#a8ff5a" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#a8ff5a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nGlow2" cx="82%" cy="76%" r="36%">
+      <stop offset="0%" stop-color="#7ac6ff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#7ac6ff" stop-opacity="0" />
+    </radialGradient>
+    <filter id="nSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#nBg)" />
+  <rect width="1600" height="900" fill="url(#nGlow)" />
+  <rect width="1600" height="900" fill="url(#nGlow2)" />
+
+  <!-- Centered Diagnostic Window -->
+  <g transform="translate(152, 78)" filter="url(#nSh)">
+    <rect width="1296" height="744" rx="22" fill="#0f1722" stroke="#2b3540" stroke-width="1.5" />
+    <path d="M 0 22 Q 0 0 22 0 L 1274 0 Q 1296 0 1296 22 L 1296 56 L 0 56 Z" fill="#151f2b" />
+    <circle cx="28" cy="28" r="6" fill="#ff5f57" />
+    <circle cx="50" cy="28" r="6" fill="#febc2e" />
+    <circle cx="72" cy="28" r="6" fill="#28c840" />
+    <rect x="408" y="14" width="480" height="28" rx="8" fill="#0b1017" stroke="#2b3540" />
+    <text x="648" y="32" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#9baab8">http://localhost:3000 · Neon PostgreSQL Tester</text>
+
+    <!-- Left Column: Controls & Meta -->
+    <g transform="translate(52, 96)">
+      <rect width="234" height="32" rx="16" fill="#142919" stroke="#a8ff5a" stroke-opacity="0.45" />
+      <circle cx="18" cy="16" r="4.5" fill="#a8ff5a" />
+      <text x="32" y="20.5" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#a8ff5a">CONNECTION SUCCESSFUL</text>
+
+      <text x="0" y="92" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#f5f8fb">Neon PostgreSQL</text>
+      <text x="0" y="138" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#7ac6ff">Connection Tester.</text>
+
+      <text x="0" y="182" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="17" fill="#9baab8">Node.js + Express + pg diagnostic server to</text>
+      <text x="0" y="208" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="17" fill="#9baab8">verify cloud Postgres health &amp; public tables.</text>
+
+      <!-- DB Metadata Card -->
+      <g transform="translate(0, 244)">
+        <rect width="490" height="196" rx="18" fill="#111923" stroke="#2b3540" />
+        <g font-family="'DM Mono', ui-monospace, monospace" font-size="12.5">
+          <text x="24" y="42" fill="#768594">DATABASE</text>
+          <text x="144" y="42" fill="#f5f8fb">Neon PostgreSQL (neondb)</text>
+          <line x1="24" y1="62" x2="466" y2="62" stroke="#1c252f" />
+
+          <text x="24" y="94" fill="#768594">REGION</text>
+          <text x="144" y="94" fill="#7ac6ff">ap-southeast-1 (Singapore)</text>
+          <line x1="24" y1="114" x2="466" y2="114" stroke="#1c252f" />
+
+          <text x="24" y="146" fill="#768594">ENDPOINT</text>
+          <text x="144" y="146" fill="#a8ff5a">POST /api/test-connection</text>
+          <line x1="24" y1="164" x2="466" y2="164" stroke="#1c252f" />
+        </g>
+        <text x="24" y="182" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#9baab8">SSL Mode: require · Channel Binding: enabled</text>
+      </g>
+
+      <!-- CTA Button -->
+      <rect x="0" y="468" width="490" height="58" rx="16" fill="#a8ff5a" />
+      <text x="245" y="503" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="1.6" fill="#0b1017">TEST CONNECTION</text>
+
+      <text x="0" y="566" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#596776">GITHUB / GRAVEN1101-SHIP-IT / TESTCON</text>
+    </g>
+
+    <!-- Right Column: JSON Output Inspector -->
+    <g transform="translate(592, 96)">
+      <rect width="652" height="586" rx="18" fill="#090e14" stroke="#2b3540" />
+      <rect x="0" y="0" width="652" height="46" rx="18" fill="#131c27" />
+      <rect x="0" y="28" width="652" height="18" fill="#131c27" />
+      <text x="24" y="29" font-family="'DM Mono', ui-monospace, monospace" font-size="11.5" letter-spacing="1.4" fill="#9baab8">JSON RESPONSE · 200 OK</text>
+      <text x="628" y="29" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#a8ff5a">server.js</text>
+
+      <g font-family="'DM Mono', ui-monospace, monospace" font-size="14.5">
+        <text x="28" y="90" fill="#9baab8">{</text>
+        <text x="52" y="122"><tspan fill="#7ac6ff">&quot;success&quot;</tspan><tspan fill="#9baab8">: </tspan><tspan fill="#a8ff5a">true</tspan><tspan fill="#9baab8">,</tspan></text>
+        <text x="52" y="154"><tspan fill="#7ac6ff">&quot;data&quot;</tspan><tspan fill="#9baab8">: {</tspan></text>
+        <text x="76" y="186"><tspan fill="#7ac6ff">&quot;connection&quot;</tspan><tspan fill="#9baab8">: {</tspan></text>
+        <text x="100" y="218"><tspan fill="#7ac6ff">&quot;status&quot;</tspan><tspan fill="#9baab8">: </tspan><tspan fill="#a8ff5a">&quot;success&quot;</tspan><tspan fill="#9baab8">,</tspan></text>
+        <text x="100" y="250"><tspan fill="#7ac6ff">&quot;message&quot;</tspan><tspan fill="#9baab8">: </tspan><tspan fill="#e6edf3">&quot;Connection successful!&quot;</tspan></text>
+        <text x="76" y="282" fill="#9baab8">},</text>
+        <text x="76" y="314"><tspan fill="#7ac6ff">&quot;database&quot;</tspan><tspan fill="#9baab8">: {</tspan></text>
+        <text x="100" y="346"><tspan fill="#7ac6ff">&quot;name&quot;</tspan><tspan fill="#9baab8">: </tspan><tspan fill="#e6edf3">&quot;neondb&quot;</tspan><tspan fill="#9baab8">,</tspan></text>
+        <text x="100" y="378"><tspan fill="#7ac6ff">&quot;currentTime&quot;</tspan><tspan fill="#9baab8">: </tspan><tspan fill="#ffd93d">&quot;2025-11-01T16:13:49Z&quot;</tspan><tspan fill="#9baab8">,</tspan></text>
+        <text x="100" y="410"><tspan fill="#7ac6ff">&quot;version&quot;</tspan><tspan fill="#9baab8">: </tspan><tspan fill="#e6edf3">&quot;PostgreSQL 16 (Neon)&quot;</tspan></text>
+        <text x="76" y="442" fill="#9baab8">},</text>
+        <text x="76" y="474"><tspan fill="#7ac6ff">&quot;tables&quot;</tspan><tspan fill="#9baab8">: [</tspan><tspan fill="#a8ff5a">&quot;users&quot;</tspan><tspan fill="#9baab8">, </tspan><tspan fill="#a8ff5a">&quot;appointments&quot;</tspan><tspan fill="#9baab8">, ...],</tspan></text>
+        <text x="76" y="506"><tspan fill="#7ac6ff">&quot;tablesCount&quot;</tspan><tspan fill="#9baab8">: </tspan><tspan fill="#ffd93d">information_schema</tspan></text>
+        <text x="52" y="538" fill="#9baab8">}</text>
+        <text x="28" y="564" fill="#9baab8">}</text>
+      </g>
+    </g>
+  </g>
+</svg>

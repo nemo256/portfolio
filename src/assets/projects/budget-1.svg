@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1620" />
+      <stop offset="55%" stop-color="#0b1017" />
+      <stop offset="100%" stop-color="#0d141d" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="24%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#a8ff5a" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#a8ff5a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="78%" cy="68%" r="40%">
+      <stop offset="0%" stop-color="#7ac6ff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#7ac6ff" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#a8ff5a" fill-opacity="0.09" />
+    </pattern>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+    <linearGradient id="barLime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8ff5a" />
+      <stop offset="100%" stop-color="#5cc830" />
+    </linearGradient>
+    <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ac6ff" />
+      <stop offset="100%" stop-color="#3c82c9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1600" height="900" fill="url(#canvasBg)" />
+  <rect width="1600" height="900" fill="url(#dots)" />
+  <rect width="1600" height="900" fill="url(#glow1)" />
+  <rect width="1600" height="900" fill="url(#glow2)" />
+
+  <!-- Top-left editorial label -->
+  <g transform="translate(86, 86)">
+    <rect width="236" height="34" rx="17" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.38" stroke-width="1.2" />
+    <circle cx="20" cy="17" r="4.5" fill="#a8ff5a" />
+    <text x="36" y="21.5" font-family="'DM Mono', ui-monospace, monospace" font-size="12" letter-spacing="1.8" fill="#c7d2dc">REACT NATIVE · EXPO</text>
+  </g>
+  <text x="86" y="196" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" letter-spacing="-2" fill="#f5f8fb">Budget</text>
+  <text x="86" y="260" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" letter-spacing="-2" fill="#a8ff5a">Tracker.</text>
+  <text x="86" y="318" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="21" fill="#9baab8">Animated spending analytics, category</text>
+  <text x="86" y="348" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="21" fill="#9baab8">budgets, alerts &amp; transaction tracking.</text>
+
+  <!-- Feature chips -->
+  <g transform="translate(86, 412)">
+    <rect width="212" height="44" rx="12" fill="#111923" stroke="#2b3540" />
+    <circle cx="24" cy="22" r="5" fill="#a8ff5a" />
+    <text x="40" y="27" font-family="'DM Mono', ui-monospace, monospace" font-size="13" fill="#e6edf3">home.tsx · 75%</text>
+  </g>
+  <g transform="translate(86, 470)">
+    <rect width="250" height="44" rx="12" fill="#111923" stroke="#2b3540" />
+    <circle cx="24" cy="22" r="5" fill="#7ac6ff" />
+    <text x="40" y="27" font-family="'DM Mono', ui-monospace, monospace" font-size="13" fill="#e6edf3">budgeting.tsx · alerts</text>
+  </g>
+  <g transform="translate(86, 528)">
+    <rect width="224" height="44" rx="12" fill="#111923" stroke="#2b3540" />
+    <circle cx="24" cy="22" r="5" fill="#a8ff5a" />
+    <text x="40" y="27" font-family="'DM Mono', ui-monospace, monospace" font-size="13" fill="#e6edf3">Expo Router · TS</text>
+  </g>
+
+  <!-- Subtle bottom caption -->
+  <text x="86" y="818" font-family="'DM Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.6" fill="#596776">GITHUB / GRAVEN1101-SHIP-IT / MOBILEAPPFINAALICE</text>
+
+  <!-- Phone 1: Home Dashboard -->
+  <g transform="translate(600, 74)" filter="url(#shadow)">
+    <rect width="376" height="752" rx="48" fill="#151f2b" stroke="#3f4c59" stroke-width="2" />
+    <rect x="14" y="14" width="348" height="724" rx="38" fill="#0d141d" />
+    <!-- Dynamic island -->
+    <rect x="134" y="28" width="108" height="26" rx="13" fill="#070a0f" />
+    <text x="44" y="47" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">9:41</text>
+
+    <!-- Header -->
+    <text x="38" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#9baab8">OVERVIEW</text>
+    <text x="38" y="128" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="800" fill="#f5f8fb">My Budget</text>
+    <circle cx="316" cy="112" r="20" fill="#1a2634" stroke="#a8ff5a" stroke-opacity="0.4" />
+    <text x="316" y="117" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" fill="#a8ff5a">RG</text>
+
+    <!-- Monthly Progress Card -->
+    <rect x="34" y="152" width="308" height="118" rx="22" fill="#111923" stroke="#2b3540" />
+    <text x="56" y="182" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#9baab8">MONTHLY BUDGET</text>
+    <text x="318" y="182" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#a8ff5a">75%</text>
+    <text x="56" y="218" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="800" fill="#f5f8fb">₱24,800</text>
+    <text x="190" y="218" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" fill="#768594">/ ₱33,000</text>
+    <rect x="56" y="236" width="264" height="12" rx="6" fill="#1c252f" />
+    <rect x="56" y="236" width="198" height="12" rx="6" fill="url(#barLime)" />
+
+    <!-- Animated Bar Chart Card -->
+    <rect x="34" y="288" width="308" height="172" rx="22" fill="#111923" stroke="#2b3540" />
+    <text x="56" y="318" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#9baab8">SPENDING TREND</text>
+    <text x="318" y="318" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#7ac6ff">4 WEEKS</text>
+    <!-- Gridlines -->
+    <line x1="56" y1="348" x2="320" y2="348" stroke="#2b3540" stroke-dasharray="4 4" />
+    <line x1="56" y1="386" x2="320" y2="386" stroke="#2b3540" stroke-dasharray="4 4" />
+    <line x1="56" y1="424" x2="320" y2="424" stroke="#2b3540" />
+    <!-- 4 bars matching home.tsx heights (120, 180, 160, 130) -->
+    <rect x="74" y="370" width="36" height="54" rx="8" fill="url(#barBlue)" opacity="0.88" />
+    <rect x="136" y="340" width="36" height="84" rx="8" fill="url(#barLime)" />
+    <rect x="198" y="352" width="36" height="72" rx="8" fill="url(#barLime)" opacity="0.8" />
+    <rect x="260" y="366" width="36" height="58" rx="8" fill="url(#barBlue)" opacity="0.72" />
+    <text x="92" y="443" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">W1</text>
+    <text x="154" y="443" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#a8ff5a">W2</text>
+    <text x="216" y="443" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">W3</text>
+    <text x="278" y="443" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">W4</text>
+
+    <!-- Recent Transactions -->
+    <text x="38" y="492" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#9baab8">RECENT TRANSACTIONS</text>
+    <g transform="translate(34, 506)">
+      <rect width="308" height="46" rx="14" fill="#111923" stroke="#1c252f" />
+      <circle cx="24" cy="23" r="13" fill="#1c252f" />
+      <text x="24" y="27" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#a8ff5a">TR</text>
+      <text x="48" y="21" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#f5f8fb">Travel</text>
+      <text x="48" y="36" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">28-11-23</text>
+      <text x="292" y="27" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#ff7b7b">-10,000</text>
+    </g>
+    <g transform="translate(34, 560)">
+      <rect width="308" height="46" rx="14" fill="#111923" stroke="#1c252f" />
+      <circle cx="24" cy="23" r="13" fill="#1c252f" />
+      <text x="24" y="27" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#7ac6ff">FD</text>
+      <text x="48" y="21" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#f5f8fb">Food</text>
+      <text x="48" y="36" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">24-11-23</text>
+      <text x="292" y="27" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#e6edf3">-2,000</text>
+    </g>
+    <g transform="translate(34, 614)">
+      <rect width="308" height="46" rx="14" fill="#111923" stroke="#1c252f" />
+      <circle cx="24" cy="23" r="13" fill="#1c252f" />
+      <text x="24" y="27" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#a8ff5a">SH</text>
+      <text x="48" y="21" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#f5f8fb">Shopping</text>
+      <text x="48" y="36" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#768594">23-11-23</text>
+      <text x="292" y="27" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#e6edf3">-3,000</text>
+    </g>
+
+    <!-- Bottom Nav -->
+    <rect x="34" y="676" width="308" height="44" rx="22" fill="#151f2b" stroke="#2b3540" />
+    <circle cx="82" cy="698" r="5" fill="#a8ff5a" />
+    <circle cx="152" cy="698" r="4" fill="#596776" />
+    <circle cx="222" cy="698" r="4" fill="#596776" />
+    <circle cx="292" cy="698" r="4" fill="#596776" />
+  </g>
+
+  <!-- Phone 2: Category Budgeting -->
+  <g transform="translate(1058, 118)" filter="url(#shadow)">
+    <rect width="376" height="716" rx="48" fill="#151f2b" stroke="#3f4c59" stroke-width="2" />
+    <rect x="14" y="14" width="348" height="688" rx="38" fill="#0d141d" />
+    <rect x="134" y="28" width="108" height="24" rx="12" fill="#070a0f" />
+
+    <text x="38" y="96" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5" fill="#a8ff5a">BUDGETING.TSX</text>
+    <text x="38" y="128" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="26" font-weight="800" fill="#f5f8fb">Category Limits</text>
+
+    <!-- Food & Dining -->
+    <g transform="translate(34, 152)">
+      <rect width="308" height="72" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="20" y="29" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Food &amp; Dining</text>
+      <text x="288" y="29" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#ff7b7b">3,200 / 5,000</text>
+      <rect x="20" y="45" width="268" height="9" rx="4.5" fill="#1c252f" />
+      <rect x="20" y="45" width="171" height="9" rx="4.5" fill="#ff6b6b" />
+    </g>
+
+    <!-- Transportation -->
+    <g transform="translate(34, 236)">
+      <rect width="308" height="72" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="20" y="29" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Transportation</text>
+      <text x="288" y="29" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#7ac6ff">4,500 / 8,000</text>
+      <rect x="20" y="45" width="268" height="9" rx="4.5" fill="#1c252f" />
+      <rect x="20" y="45" width="150" height="9" rx="4.5" fill="#4ecdc4" />
+    </g>
+
+    <!-- Shopping -->
+    <g transform="translate(34, 320)">
+      <rect width="308" height="72" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="20" y="29" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Shopping</text>
+      <text x="288" y="29" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#ffd93d">7,200 / 10,000</text>
+      <rect x="20" y="45" width="268" height="9" rx="4.5" fill="#1c252f" />
+      <rect x="20" y="45" width="193" height="9" rx="4.5" fill="#ffd93d" />
+    </g>
+
+    <!-- Entertainment -->
+    <g transform="translate(34, 404)">
+      <rect width="308" height="72" rx="18" fill="#111923" stroke="#2b3540" />
+      <text x="20" y="29" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#f5f8fb">Entertainment</text>
+      <text x="288" y="29" text-anchor="end" font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#a8ff5a">1,800 / 3,000</text>
+      <rect x="20" y="45" width="268" height="9" rx="4.5" fill="#1c252f" />
+      <rect x="20" y="45" width="160" height="9" rx="4.5" fill="#a8ff5a" />
+    </g>
+
+    <!-- Alerts card -->
+    <rect x="34" y="494" width="308" height="148" rx="20" fill="#111923" stroke="#a8ff5a" stroke-opacity="0.28" />
+    <text x="56" y="524" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#a8ff5a">SMART ALERTS</text>
+
+    <text x="56" y="558" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Low balance warning</text>
+    <rect x="274" y="544" width="44" height="22" rx="11" fill="#a8ff5a" />
+    <circle cx="307" cy="555" r="8" fill="#0b1017" />
+
+    <text x="56" y="592" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Budget exceeded alert</text>
+    <rect x="274" y="578" width="44" height="22" rx="11" fill="#a8ff5a" />
+    <circle cx="307" cy="589" r="8" fill="#0b1017" />
+
+    <text x="56" y="626" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Weekly summary report</text>
+    <rect x="274" y="612" width="44" height="22" rx="11" fill="#a8ff5a" />
+    <circle cx="307" cy="623" r="8" fill="#0b1017" />
+
+    <!-- Bottom handle -->
+    <rect x="136" y="672" width="104" height="5" rx="2.5" fill="#3f4c59" />
+  </g>
+</svg>
